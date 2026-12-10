@@ -23,13 +23,18 @@
 #
 #   https://github.com/openscopeproject/InteractiveHtmlBom
 #
+# The hand-soldered parts are set "Exclude from BOM" in KiCad so that the fab
+# never sees them, which makes them "virtual" to InteractiveHtmlBom and would
+# drop them from this file - the one place a builder needs them. Hence
+# --no-blacklist-virtual below; the bare test pads are then blacklisted by name.
+#
 # Usage:
 #   ./gen-ibom.sh [path/to/InteractiveHtmlBom]
 #
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-BOARD="$HERE/ogham-merged-v1.0/ogham-merged-v1.0.kicad_pcb"
+BOARD="$HERE/ogham-merged-v1.1/ogham-merged-v1.1.kicad_pcb"
 DEST="$HERE/production"
 IBOM="${1:-}"
 
@@ -55,12 +60,13 @@ echo "python: $PY"
 "$PY" "$IBOM/InteractiveHtmlBom/generate_interactive_bom.py" \
     --no-browser \
     --dest-dir "$DEST" \
-    --name-format "ogham-merged-v1.0-ibom" \
+    --name-format "ogham-merged-v1.1-ibom" \
     --include-tracks --include-nets \
     --layer-view FB \
     --highlight-pin1 selected \
     --show-fields "Value,Footprint,LCSC" \
     --sort-order "C,R,L,D,Q,U,J,SW,RV,A" \
+    --no-blacklist-virtual --blacklist "TP*" \
     "$BOARD"
 
-echo "wrote $DEST/ogham-merged-v1.0-ibom.html"
+echo "wrote $DEST/ogham-merged-v1.1-ibom.html"

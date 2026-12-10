@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "Keeos Ogham — Logic Section")
-		(date "2026-07-13")
-		(rev "1.0")
+		(date "2026-11-16")
+		(rev "1.1")
 		(company "Keeos")
 	)
 	(lib_symbols)
@@ -55,7 +55,7 @@
 					(page "#")
 				)
 			)
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b"
 					(page "3")
 				)
@@ -106,7 +106,7 @@
 					(page "#")
 				)
 			)
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b"
 					(page "4")
 				)
@@ -157,7 +157,7 @@
 					(page "#")
 				)
 			)
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b"
 					(page "5")
 				)

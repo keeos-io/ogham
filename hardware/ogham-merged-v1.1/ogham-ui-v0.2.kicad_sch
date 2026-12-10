@@ -2,18 +2,18 @@
 	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "210f2817-607c-4ec5-bcbe-e08670a34076")
-	(paper "A4")
+	(uuid "2f91dcf5-c306-4547-9a40-af87b8dedec5")
+	(paper "A3")
 	(title_block
-		(title "Keeos Ogham — Merged Board")
-		(date "2026-07-24")
-		(rev "1.0")
+		(title "Keeos Ogham — UI Section")
+		(date "2026-11-16")
+		(rev "1.1")
 		(company "Keeos")
 	)
 	(lib_symbols)
 	(sheet
-		(at 46.99 39.37)
-		(size 68.58 31.75)
+		(at 40.64 130.81)
+		(size 80.01 39.37)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -26,9 +26,9 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b")
-		(property "Sheetname" "logic-elements"
-			(at 46.99 38.6584 0)
+		(uuid "4baddd95-ff70-43a0-944f-6d29e4121383")
+		(property "Sheetname" "Audio"
+			(at 40.64 130.0984 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -38,8 +38,8 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "ogham-logic-v2.0.kicad_sch"
-			(at 46.99 71.7046 0)
+		(property "Sheetfile" "audio.kicad_sch"
+			(at 40.64 170.7646 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -50,16 +50,26 @@
 			)
 		)
 		(instances
-			(project "ogham-merged-v1.0"
-				(path "/210f2817-607c-4ec5-bcbe-e08670a34076"
+			(project "ogham-ui-v0.2"
+				(path "/2f91dcf5-c306-4547-9a40-af87b8dedec5"
 					(page "3")
+				)
+			)
+			(project ""
+				(path "/c962fafb-b485-4ead-aae7-c2a89eb79a18"
+					(page "#")
+				)
+			)
+			(project "ogham-merged-v1.1"
+				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18"
+					(page "6")
 				)
 			)
 		)
 	)
 	(sheet
-		(at 46.99 93.98)
-		(size 69.85 34.29)
+		(at 40 80)
+		(size 80 40)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -72,9 +82,9 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "c962fafb-b485-4ead-aae7-c2a89eb79a18")
-		(property "Sheetname" "ui-elements"
-			(at 46.99 93.2684 0)
+		(uuid "a0000000-0005-0000-0000-000000000001")
+		(property "Sheetname" "User Interface"
+			(at 40 79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -84,8 +94,8 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "ogham-ui-v0.2.kicad_sch"
-			(at 46.99 128.8546 0)
+		(property "Sheetfile" "ui.kicad_sch"
+			(at 40 121 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -96,17 +106,16 @@
 			)
 		)
 		(instances
-			(project "ogham-merged-v1.0"
-				(path "/210f2817-607c-4ec5-bcbe-e08670a34076"
+			(project ""
+				(path "/c962fafb-b485-4ead-aae7-c2a89eb79a18"
+					(page "#")
+				)
+			)
+			(project "ogham-merged-v1.1"
+				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18"
 					(page "2")
 				)
 			)
 		)
 	)
-	(sheet_instances
-		(path "/"
-			(page "1")
-		)
-	)
-	(embedded_fonts no)
 )

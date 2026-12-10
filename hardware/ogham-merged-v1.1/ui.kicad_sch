@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "Keeos Ogham — User Interface")
-		(date "2026-07-24")
-		(rev "1.0")
+		(date "2026-11-16")
+		(rev "1.1")
 		(company "Keeos")
 	)
 	(lib_symbols
@@ -723,6 +723,183 @@
 				)
 			)
 			(symbol "C_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:C_Polarized"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C_Polarized"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Polarized capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "CP_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_Polarized_0_1"
+				(rectangle
+					(start -2.286 0.508)
+					(end 2.286 1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.778 2.286) (xy -0.762 2.286)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 2.794) (xy -1.27 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 2.286 -0.508)
+					(end -2.286 -1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+			)
+			(symbol "C_Polarized_1_1"
 				(pin passive line
 					(at 0 3.81 270)
 					(length 2.794)
@@ -2103,9 +2280,9 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "CLOCK / V-OCT MODE SWITCH\nSPDT toggle (Dailywell 2MS1T1B1M2QES)\nCommon (pad 2) -> GND; pad 1 -> MODE_SW -> D8 (pin 9), read INPUT_PULLUP\nSelects Clock/tempo vs V/oct pitch, and the Rate pot's role"
+	(text "MODE SWITCH (SPDT): pad 2 GND, pad 1 -> MODE_SW (pin 9)\nINPUT_PULLUP; Clock vs V/oct for CLK jack + Rate pot"
 		(exclude_from_sim no)
-		(at 215.9 99.568 0)
+		(at 241.3 88.138 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2115,7 +2292,7 @@
 	)
 	(text "Output Jacks (mono): \nOUT1, OUT2, CV OUT, GATE OUT (plain, unswitched)"
 		(exclude_from_sim no)
-		(at 108.712 133.35 0)
+		(at 113.792 133.35 0)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2146,9 +2323,9 @@
 		)
 		(uuid "b5000000-0000-0000-0000-000000000a01")
 	)
-	(text "Rotary encoder - 100nF to GND on A/B/SW\nMCU internal pull-ups enabled in firmware (~4ms RC with ~40k pull-up)\nEncoder + display GPIO connect directly to Daisy Seed digital pins"
+	(text "Rotary encoder: 100nF to GND on A/B/SW, direct to Seed pins\nMCU internal pull-ups (~40k) -> ~4ms RC"
 		(exclude_from_sim no)
-		(at 23.368 78.232 0)
+		(at 25.908 80.772 0)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2157,9 +2334,9 @@
 		)
 		(uuid "b5000000-0000-0000-0000-000000000b01")
 	)
-	(text "TM1637 Display Module (4-pin connector)\nPinout: 1=CLK, 2=DIO, 3=GND, 4=+5V. Powered from +5V;\nR_dio1 (10k) pulls DIO to +3V3. CLK has no pull-up.\nFirmware requires ~50us bus bit timing - 5us will not latch."
+	(text "TM1637: 1 CLK, 2 DIO, 3 GND, 4 +5V_DISP (+5V via\nR_disp1 10R + 470uF). R_dio1 10k DIO pull-up; ~50us bits"
 		(exclude_from_sim no)
-		(at 113.03 78.232 0)
+		(at 125.73 82.042 0)
 		(effects
 			(font
 				(size 1.524 1.524)
@@ -2179,7 +2356,7 @@
 		)
 		(uuid "b5000000-0000-0000-0001-000000000001")
 	)
-	(text "Potentiometers with ADC RC Filters\nADC RC filter: R_flt (1k) + C_flt (100nF) = 1.59kHz\nR_pd1-4 (100k) to GND: defines 0V if a wiper opens. 100k (was 10k) -\nthe lighter load recovers ~8% of ADC range."
+	(text "Pots: ADC RC filter R_flt (1k) + C_flt (100nF) = 1.59kHz\nR_pd1-4 (100k) to GND: 0V if a wiper opens (100k keeps ~8% range)"
 		(exclude_from_sim no)
 		(at 180.34 24.638 0)
 		(effects
@@ -2201,7 +2378,7 @@
 		)
 		(uuid "b5000002-0000-0000-0000-000000000001")
 	)
-	(text "Pot 3 - Rate\nDual role: tempo trim in Clock mode,\nbipolar +/-1 octave fine tune in V/oct mode."
+	(text "Pot 3 - Rate (centre detent): speed, clock\nratio, or +/-1 oct fine tune in V/oct mode"
 		(exclude_from_sim no)
 		(at 154.94 33.782 0)
 		(effects
@@ -2241,7 +2418,7 @@
 		(uuid "0a53fa9a-3c89-465b-ba63-5daf16b48750")
 	)
 	(junction
-		(at 43.18 92.71)
+		(at 45.72 95.25)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "12337ab8-201c-40f0-9bb4-331416acdd69")
@@ -2253,28 +2430,52 @@
 		(uuid "16812a5b-7285-4160-a653-05a25baf0753")
 	)
 	(junction
+		(at 154.94 96.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1879f07e-f044-4caa-b874-f6213caedb82")
+	)
+	(junction
+		(at 177.8 96.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5b2c8978-3f33-4875-bf38-99fbaa199242")
+	)
+	(junction
 		(at 180.34 45.72)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "5b3a3563-9f8b-4dd4-b23b-9f87600fa546")
 	)
 	(junction
-		(at 36.83 87.63)
+		(at 39.37 90.17)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "71f67852-701a-474e-b0cf-8d9e511869bb")
 	)
 	(junction
-		(at 135.89 99.06)
+		(at 152.4 113.03)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "a9f0b925-0551-4661-bd0f-76a2acd3e331")
+		(uuid "7aa3da6b-ffba-4423-8389-7a74e4439a32")
+	)
+	(junction
+		(at 148.59 102.87)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "af4a12c7-5c42-43a9-9498-7b4dd074accc")
 	)
 	(junction
 		(at 67.31 45.72)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b5013001-0002-0000-0000-000000000001")
+	)
+	(junction
+		(at 177.8 113.03)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bf2f2e49-ea77-4f34-aeaf-33e08f8660b4")
 	)
 	(junction
 		(at 127 45.72)
@@ -2295,7 +2496,7 @@
 		(uuid "f14b4a52-2851-44dc-a7cb-13d2847d5414")
 	)
 	(junction
-		(at 82.55 87.63)
+		(at 85.09 90.17)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ff33d2ea-5e7e-4d8c-9f59-7e4c111b12d9")
@@ -2307,7 +2508,7 @@
 		(uuid "ffa7eac6-cb8c-4e49-b4d9-8aa3c09f7e0d")
 	)
 	(no_connect
-		(at 219.71 119.38)
+		(at 245.11 107.95)
 		(uuid "6aa6ade2-f4e7-4b16-a476-c12d66980564")
 	)
 	(wire
@@ -2342,7 +2543,7 @@
 	)
 	(wire
 		(pts
-			(xy 128.27 99.06) (xy 135.89 99.06)
+			(xy 140.97 102.87) (xy 148.59 102.87)
 		)
 		(stroke
 			(width 0)
@@ -2352,13 +2553,23 @@
 	)
 	(wire
 		(pts
-			(xy 58.42 90.17) (xy 57.15 90.17)
+			(xy 60.96 92.71) (xy 59.69 92.71)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "08c27ca6-1100-41b0-a96e-87a2fce58bd7")
+	)
+	(wire
+		(pts
+			(xy 154.94 96.52) (xy 154.94 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0ad62089-9d71-4881-b2c0-4ef2076ab14c")
 	)
 	(wire
 		(pts
@@ -2372,13 +2583,23 @@
 	)
 	(wire
 		(pts
-			(xy 57.15 90.17) (xy 57.15 104.14)
+			(xy 59.69 92.71) (xy 59.69 106.68)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "0e0feba2-cd2e-4881-a045-9dfdbb7b1929")
+	)
+	(wire
+		(pts
+			(xy 184.15 107.95) (xy 184.15 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0f5cec61-cab2-4db2-bed8-230611351253")
 	)
 	(wire
 		(pts
@@ -2392,7 +2613,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 166.37) (xy 109.22 168.91)
+			(xy 114.3 166.37) (xy 114.3 168.91)
 		)
 		(stroke
 			(width 0)
@@ -2402,7 +2623,7 @@
 	)
 	(wire
 		(pts
-			(xy 140.97 163.83) (xy 146.05 163.83)
+			(xy 146.05 163.83) (xy 151.13 163.83)
 		)
 		(stroke
 			(width 0)
@@ -2442,7 +2663,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 147.32) (xy 109.22 147.32)
+			(xy 116.84 147.32) (xy 114.3 147.32)
 		)
 		(stroke
 			(width 0)
@@ -2462,7 +2683,7 @@
 	)
 	(wire
 		(pts
-			(xy 82.55 97.79) (xy 82.55 104.14)
+			(xy 85.09 100.33) (xy 85.09 106.68)
 		)
 		(stroke
 			(width 0)
@@ -2482,7 +2703,7 @@
 	)
 	(wire
 		(pts
-			(xy 143.51 166.37) (xy 143.51 168.91)
+			(xy 148.59 166.37) (xy 148.59 168.91)
 		)
 		(stroke
 			(width 0)
@@ -2532,7 +2753,7 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 163.83) (xy 111.76 163.83)
+			(xy 111.76 163.83) (xy 116.84 163.83)
 		)
 		(stroke
 			(width 0)
@@ -2592,7 +2813,7 @@
 	)
 	(wire
 		(pts
-			(xy 143.51 147.32) (xy 143.51 149.86)
+			(xy 148.59 147.32) (xy 148.59 149.86)
 		)
 		(stroke
 			(width 0)
@@ -2602,7 +2823,7 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 92.71) (xy 76.2 92.71)
+			(xy 76.2 95.25) (xy 78.74 95.25)
 		)
 		(stroke
 			(width 0)
@@ -2622,7 +2843,7 @@
 	)
 	(wire
 		(pts
-			(xy 135.89 93.98) (xy 135.89 99.06)
+			(xy 148.59 96.52) (xy 148.59 102.87)
 		)
 		(stroke
 			(width 0)
@@ -2632,7 +2853,17 @@
 	)
 	(wire
 		(pts
-			(xy 143.51 101.6) (xy 139.7 101.6)
+			(xy 184.15 96.52) (xy 184.15 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6391ffe9-ffb4-466d-9d99-a3b0597d717c")
+	)
+	(wire
+		(pts
+			(xy 156.21 105.41) (xy 152.4 105.41)
 		)
 		(stroke
 			(width 0)
@@ -2642,7 +2873,7 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 144.78) (xy 111.76 144.78)
+			(xy 111.76 144.78) (xy 116.84 144.78)
 		)
 		(stroke
 			(width 0)
@@ -2662,7 +2893,7 @@
 	)
 	(wire
 		(pts
-			(xy 26.67 87.63) (xy 36.83 87.63)
+			(xy 29.21 90.17) (xy 39.37 90.17)
 		)
 		(stroke
 			(width 0)
@@ -2672,7 +2903,7 @@
 	)
 	(wire
 		(pts
-			(xy 82.55 87.63) (xy 82.55 90.17)
+			(xy 85.09 90.17) (xy 85.09 92.71)
 		)
 		(stroke
 			(width 0)
@@ -2692,16 +2923,6 @@
 	)
 	(wire
 		(pts
-			(xy 135.89 85.09) (xy 135.89 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "731e0767-be2e-4459-b641-ac48f7d62dc7")
-	)
-	(wire
-		(pts
 			(xy 38.1 161.29) (xy 41.91 161.29)
 		)
 		(stroke
@@ -2712,7 +2933,7 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 116.84) (xy 205.74 120.65)
+			(xy 231.14 105.41) (xy 231.14 109.22)
 		)
 		(stroke
 			(width 0)
@@ -2732,7 +2953,7 @@
 	)
 	(wire
 		(pts
-			(xy 135.89 99.06) (xy 143.51 99.06)
+			(xy 148.59 102.87) (xy 156.21 102.87)
 		)
 		(stroke
 			(width 0)
@@ -2742,23 +2963,23 @@
 	)
 	(wire
 		(pts
-			(xy 219.71 114.3) (xy 224.79 114.3)
+			(xy 177.8 113.03) (xy 184.15 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7b4ef808-b7ae-422c-a5e2-e3f166ecf21c")
+	)
+	(wire
+		(pts
+			(xy 245.11 102.87) (xy 250.19 102.87)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "7d575b1b-2172-4125-b877-85e2f4adfb9d")
-	)
-	(wire
-		(pts
-			(xy 142.24 85.09) (xy 142.24 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7e70a3fe-c4bb-4f0d-870c-d66aa6093bcc")
 	)
 	(wire
 		(pts
@@ -2782,6 +3003,16 @@
 	)
 	(wire
 		(pts
+			(xy 177.8 96.52) (xy 184.15 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "81003602-1175-4177-b771-aa6b50f056c4")
+	)
+	(wire
+		(pts
 			(xy 187.96 45.72) (xy 193.04 45.72)
 		)
 		(stroke
@@ -2789,6 +3020,16 @@
 			(type default)
 		)
 		(uuid "8152439a-e498-4162-90a8-74c78c148c63")
+	)
+	(wire
+		(pts
+			(xy 152.4 113.03) (xy 177.8 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8493f541-951c-4350-a36d-6fa1fa9e8c80")
 	)
 	(wire
 		(pts
@@ -2802,17 +3043,7 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 101.6) (xy 139.7 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8721b500-bded-452f-9655-1a4852ecf101")
-	)
-	(wire
-		(pts
-			(xy 43.18 92.71) (xy 58.42 92.71)
+			(xy 45.72 95.25) (xy 60.96 95.25)
 		)
 		(stroke
 			(width 0)
@@ -2872,7 +3103,7 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 87.63) (xy 82.55 87.63)
+			(xy 76.2 90.17) (xy 85.09 90.17)
 		)
 		(stroke
 			(width 0)
@@ -2882,7 +3113,7 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 147.32) (xy 143.51 147.32)
+			(xy 151.13 147.32) (xy 148.59 147.32)
 		)
 		(stroke
 			(width 0)
@@ -2892,7 +3123,7 @@
 	)
 	(wire
 		(pts
-			(xy 209.55 116.84) (xy 205.74 116.84)
+			(xy 234.95 105.41) (xy 231.14 105.41)
 		)
 		(stroke
 			(width 0)
@@ -2902,7 +3133,7 @@
 	)
 	(wire
 		(pts
-			(xy 128.27 96.52) (xy 143.51 96.52)
+			(xy 140.97 100.33) (xy 156.21 100.33)
 		)
 		(stroke
 			(width 0)
@@ -2912,7 +3143,17 @@
 	)
 	(wire
 		(pts
-			(xy 43.18 104.14) (xy 43.18 102.87)
+			(xy 154.94 96.52) (xy 177.8 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a35fc98f-ee51-4e98-9d82-1c861305afa1")
+	)
+	(wire
+		(pts
+			(xy 45.72 106.68) (xy 45.72 105.41)
 		)
 		(stroke
 			(width 0)
@@ -2952,7 +3193,7 @@
 	)
 	(wire
 		(pts
-			(xy 43.18 92.71) (xy 43.18 95.25)
+			(xy 45.72 95.25) (xy 45.72 97.79)
 		)
 		(stroke
 			(width 0)
@@ -3062,7 +3303,7 @@
 	)
 	(wire
 		(pts
-			(xy 140.97 144.78) (xy 146.05 144.78)
+			(xy 146.05 144.78) (xy 151.13 144.78)
 		)
 		(stroke
 			(width 0)
@@ -3082,7 +3323,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 147.32) (xy 109.22 149.86)
+			(xy 114.3 147.32) (xy 114.3 149.86)
 		)
 		(stroke
 			(width 0)
@@ -3102,7 +3343,17 @@
 	)
 	(wire
 		(pts
-			(xy 76.2 92.71) (xy 76.2 104.14)
+			(xy 154.94 107.95) (xy 156.21 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c4e406b3-eb52-40d0-bd7a-59fc7b2c824d")
+	)
+	(wire
+		(pts
+			(xy 78.74 95.25) (xy 78.74 106.68)
 		)
 		(stroke
 			(width 0)
@@ -3112,7 +3363,7 @@
 	)
 	(wire
 		(pts
-			(xy 82.55 87.63) (xy 92.71 87.63)
+			(xy 85.09 90.17) (xy 95.25 90.17)
 		)
 		(stroke
 			(width 0)
@@ -3132,7 +3383,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 166.37) (xy 109.22 166.37)
+			(xy 116.84 166.37) (xy 114.3 166.37)
 		)
 		(stroke
 			(width 0)
@@ -3142,7 +3393,7 @@
 	)
 	(wire
 		(pts
-			(xy 26.67 92.71) (xy 43.18 92.71)
+			(xy 29.21 95.25) (xy 45.72 95.25)
 		)
 		(stroke
 			(width 0)
@@ -3162,7 +3413,7 @@
 	)
 	(wire
 		(pts
-			(xy 36.83 104.14) (xy 36.83 102.87)
+			(xy 39.37 106.68) (xy 39.37 105.41)
 		)
 		(stroke
 			(width 0)
@@ -3179,16 +3430,6 @@
 			(type default)
 		)
 		(uuid "cf53f465-c67a-4581-8678-d125e2dbc757")
-	)
-	(wire
-		(pts
-			(xy 142.24 104.14) (xy 143.51 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cf8036e3-a6f0-4382-811f-ad9125f1e5f3")
 	)
 	(wire
 		(pts
@@ -3212,7 +3453,7 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 166.37) (xy 143.51 166.37)
+			(xy 151.13 166.37) (xy 148.59 166.37)
 		)
 		(stroke
 			(width 0)
@@ -3272,7 +3513,17 @@
 	)
 	(wire
 		(pts
-			(xy 36.83 87.63) (xy 58.42 87.63)
+			(xy 152.4 114.3) (xy 152.4 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "de82816d-7285-478b-a373-c3d53e7ac17e")
+	)
+	(wire
+		(pts
+			(xy 39.37 90.17) (xy 60.96 90.17)
 		)
 		(stroke
 			(width 0)
@@ -3292,6 +3543,16 @@
 	)
 	(wire
 		(pts
+			(xy 177.8 96.52) (xy 177.8 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e91ea10f-6f9d-4f2f-92f6-26ba169c4dab")
+	)
+	(wire
+		(pts
 			(xy 119.38 57.15) (xy 119.38 60.96)
 		)
 		(stroke
@@ -3299,6 +3560,16 @@
 			(type default)
 		)
 		(uuid "e9dff2b1-ed6d-4d22-9f94-5557222524c7")
+	)
+	(wire
+		(pts
+			(xy 177.8 107.95) (xy 177.8 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ebf38b1a-9791-4570-83bc-327fa630f828")
 	)
 	(wire
 		(pts
@@ -3322,7 +3593,7 @@
 	)
 	(wire
 		(pts
-			(xy 36.83 87.63) (xy 36.83 95.25)
+			(xy 39.37 90.17) (xy 39.37 97.79)
 		)
 		(stroke
 			(width 0)
@@ -3350,9 +3621,29 @@
 		)
 		(uuid "fbf200d7-194a-4fd9-81d8-7329ad1cf5cd")
 	)
+	(wire
+		(pts
+			(xy 152.4 105.41) (xy 152.4 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "febde167-501b-456c-b7bd-6c802a9eab6a")
+	)
+	(label "+5V_DISP"
+		(at 163.83 96.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "11f6b2e0-ddec-444f-ad77-8b8a45e10b29")
+	)
 	(global_label "CV_OUT_JACK"
 		(shape input)
-		(at 106.68 163.83 180)
+		(at 111.76 163.83 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3362,7 +3653,7 @@
 		)
 		(uuid "23149840-f20f-498b-a578-5d591425a978")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 91.1762 163.83 0)
+			(at 96.2562 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3376,7 +3667,7 @@
 	)
 	(global_label "OUT_L"
 		(shape input)
-		(at 106.68 144.78 180)
+		(at 111.76 144.78 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3386,7 +3677,7 @@
 		)
 		(uuid "54258a52-cc11-4d36-95aa-889cd263ef25")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 98.0705 144.78 0)
+			(at 103.1505 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3400,7 +3691,7 @@
 	)
 	(global_label "GATE_OUT_JACK"
 		(shape input)
-		(at 140.97 163.83 180)
+		(at 146.05 163.83 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3410,7 +3701,7 @@
 		)
 		(uuid "5aed5d06-d968-4816-b8bc-08b8f1d7655d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 123.3496 163.83 0)
+			(at 128.4296 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3584,7 +3875,7 @@
 	)
 	(global_label "ENC_A"
 		(shape output)
-		(at 26.67 87.63 180)
+		(at 29.21 90.17 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3594,7 +3885,7 @@
 		)
 		(uuid "b5022000-0001-0000-0000-000000000001")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 26.67 87.63 0)
+			(at 29.21 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3605,7 +3896,7 @@
 			)
 		)
 		(property "Intersheetref" "${INTERSHEET_REFS}"
-			(at -18.33 -29.83 0)
+			(at -15.79 -27.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3618,7 +3909,7 @@
 	)
 	(global_label "ENC_B"
 		(shape output)
-		(at 26.67 92.71 180)
+		(at 29.21 95.25 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3628,7 +3919,7 @@
 		)
 		(uuid "b5022000-0002-0000-0000-000000000001")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 26.67 92.71 0)
+			(at 29.21 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3639,7 +3930,7 @@
 			)
 		)
 		(property "Intersheetref" "${INTERSHEET_REFS}"
-			(at -18.33 -29.83 0)
+			(at -15.79 -27.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3652,7 +3943,7 @@
 	)
 	(global_label "ENC_SW"
 		(shape output)
-		(at 92.71 87.63 0)
+		(at 95.25 90.17 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3662,7 +3953,7 @@
 		)
 		(uuid "b5022000-0003-0000-0000-000000000001")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 92.71 87.63 0)
+			(at 95.25 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3673,7 +3964,7 @@
 			)
 		)
 		(property "Intersheetref" "${INTERSHEET_REFS}"
-			(at -12.37 -29.83 0)
+			(at -9.83 -27.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3686,7 +3977,7 @@
 	)
 	(global_label "TM1637_CLK"
 		(shape input)
-		(at 128.27 96.52 180)
+		(at 140.97 100.33 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3696,7 +3987,7 @@
 		)
 		(uuid "b5032000-0001-0000-0000-000000000001")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 128.27 96.52 0)
+			(at 140.97 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3707,7 +3998,7 @@
 			)
 		)
 		(property "Intersheetref" "${INTERSHEET_REFS}"
-			(at 63.51 -76.02 0)
+			(at 76.21 -72.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3720,7 +4011,7 @@
 	)
 	(global_label "TM1637_DIO"
 		(shape bidirectional)
-		(at 128.27 99.06 180)
+		(at 140.97 102.87 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3730,7 +4021,7 @@
 		)
 		(uuid "b5032000-0002-0000-0000-000000000001")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 128.27 99.06 0)
+			(at 140.97 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3741,7 +4032,7 @@
 			)
 		)
 		(property "Intersheetref" "${INTERSHEET_REFS}"
-			(at 68.59 -76.02 0)
+			(at 81.29 -72.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3802,7 +4093,7 @@
 	)
 	(global_label "OUT_R"
 		(shape input)
-		(at 140.97 144.78 180)
+		(at 146.05 144.78 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3812,7 +4103,7 @@
 		)
 		(uuid "d8b8be90-18da-4096-ba9e-d392396c6acc")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 132.1186 144.78 0)
+			(at 137.1986 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3826,7 +4117,7 @@
 	)
 	(global_label "MODE_SW"
 		(shape output)
-		(at 224.79 114.3 0)
+		(at 250.19 102.87 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3836,7 +4127,7 @@
 		)
 		(uuid "dc2c43cb-e790-43cf-b2ad-eff960bf6f0e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 236.6046 114.3 0)
+			(at 262.0046 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3874,7 +4165,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 142.24 85.09 0)
+		(at 154.94 88.9 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3884,7 +4175,7 @@
 		(dnp no)
 		(uuid "00dbf461-1a25-4374-a128-4173dca2efc5")
 		(property "Reference" "#PWR026"
-			(at 142.24 88.9 0)
+			(at 154.94 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3895,7 +4186,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 142.24 81.026 0)
+			(at 154.94 84.836 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3905,7 +4196,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 142.24 85.09 0)
+			(at 154.94 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3916,7 +4207,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 142.24 85.09 0)
+			(at 154.94 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3927,7 +4218,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 142.24 85.09 0)
+			(at 154.94 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3941,7 +4232,7 @@
 			(uuid "02a88820-27a7-4348-af02-e70d0fec0494")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR026")
 					(unit 1)
@@ -4023,7 +4314,7 @@
 			(uuid "03d23fcf-9db1-447a-91a2-41d578fc4700")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR05")
 					(unit 1)
@@ -4038,39 +4329,40 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 143.51 149.86 0)
+		(lib_id "Device:C")
+		(at 177.8 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0b96ee53-47c7-45cd-a225-e8237736703c")
-		(property "Reference" "#PWR027"
-			(at 143.51 156.21 0)
-			(hide yes)
+		(uuid "055f10b0-f81a-4164-9114-ef34e22a9319")
+		(property "Reference" "C_disp1"
+			(at 170.18 107.188 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Value" "GND"
-			(at 143.51 153.924 0)
+		(property "Value" "100nF"
+			(at 171.45 109.728 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Footprint" ""
-			(at 143.51 149.86 0)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 177.8 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4081,7 +4373,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 143.51 149.86 0)
+			(at 177.8 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4092,7 +4384,200 @@
 			)
 		)
 		(property "Description" ""
-			(at 143.51 149.86 0)
+			(at 177.8 104.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 177.8 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "539b7130-5a0a-4bb3-a9b8-17cd7870ea61")
+		)
+		(pin "2"
+			(uuid "89e48343-6e67-491e-9cac-0677412195dd")
+		)
+		(instances
+			(project "ogham-merged-v1.1"
+				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
+					(reference "C_disp1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 184.15 104.14 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0accffd2-0172-42b4-98f5-f73cd99501be")
+		(property "Reference" "C_disp_bulk1"
+			(at 185.42 107.696 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "470uF"
+			(at 185.674 110.236 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x7.7"
+			(at 185.1152 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 184.15 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Electrolytic"
+			(at 184.15 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C4747954"
+			(at 184.15 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "180"
+			(at 184.15 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "37d5f9d8-020c-4272-9fec-c3f8612d3982")
+		)
+		(pin "1"
+			(uuid "a787c778-f61b-4814-8e3b-91978a71b91c")
+		)
+		(instances
+			(project "ogham-merged-v1.1"
+				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
+					(reference "C_disp_bulk1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 148.59 149.86 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0b96ee53-47c7-45cd-a225-e8237736703c")
+		(property "Reference" "#PWR027"
+			(at 148.59 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 148.59 153.924 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 148.59 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 148.59 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 148.59 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4105,7 +4590,7 @@
 			(uuid "4fb1d698-a912-49cc-9124-c0062e6eabe6")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR027")
 					(unit 1)
@@ -4127,7 +4612,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 143.51 168.91 0)
+		(at 148.59 168.91 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4137,7 +4622,7 @@
 		(dnp no)
 		(uuid "123dfff6-d9c0-4cf9-b775-2811db08abe7")
 		(property "Reference" "#PWR028"
-			(at 143.51 175.26 0)
+			(at 148.59 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4148,7 +4633,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 143.51 172.974 0)
+			(at 148.59 172.974 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4158,7 +4643,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 143.51 168.91 0)
+			(at 148.59 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4169,7 +4654,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 143.51 168.91 0)
+			(at 148.59 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4180,7 +4665,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 143.51 168.91 0)
+			(at 148.59 168.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4193,7 +4678,7 @@
 			(uuid "829d262f-6ef0-4200-a8ed-c31cd7963d6f")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR028")
 					(unit 1)
@@ -4281,7 +4766,7 @@
 			(uuid "4ecd7522-1a97-4524-aea8-45cea40bd024")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR018")
 					(unit 1)
@@ -4290,6 +4775,97 @@
 			(project "ogham-ui-v0.2"
 				(path "/2f91dcf5-c306-4547-9a40-af87b8dedec5/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 154.94 92.71 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "22fed62c-b66c-4452-a607-539110824f7d")
+		(property "Reference" "R_disp1"
+			(at 156.464 91.694 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10"
+			(at 156.718 93.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 154.94 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 154.94 92.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22859"
+			(at 154.94 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1f4e36e3-1a50-41de-ac55-17cefb140edb")
+		)
+		(pin "2"
+			(uuid "6d7d91cd-b895-4329-b825-0466f9eddc1a")
+		)
+		(instances
+			(project "ogham-merged-v1.1"
+				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
+					(reference "R_disp1")
 					(unit 1)
 				)
 			)
@@ -4363,7 +4939,7 @@
 			(uuid "2a3661d9-6db0-447f-a40a-a67d2ea9af0a")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR013")
 					(unit 1)
@@ -4445,7 +5021,7 @@
 			(uuid "2ada5e37-5785-4142-b3aa-48112b24915f")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR029")
 					(unit 1)
@@ -4461,7 +5037,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 109.22 168.91 0)
+		(at 114.3 168.91 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4471,7 +5047,7 @@
 		(dnp no)
 		(uuid "43ab2577-5d7f-4d87-ac91-88bcd326066f")
 		(property "Reference" "#PWR021"
-			(at 109.22 175.26 0)
+			(at 114.3 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4482,7 +5058,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 109.22 172.974 0)
+			(at 114.3 172.974 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4492,7 +5068,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 109.22 168.91 0)
+			(at 114.3 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4503,7 +5079,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 109.22 168.91 0)
+			(at 114.3 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4514,7 +5090,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 109.22 168.91 0)
+			(at 114.3 168.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4527,7 +5103,7 @@
 			(uuid "2e870678-f8e6-4bdd-894f-211a57aae9b4")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR021")
 					(unit 1)
@@ -4549,17 +5125,17 @@
 	)
 	(symbol
 		(lib_id "Connector_Audio:AudioJack2")
-		(at 116.84 144.78 180)
+		(at 121.92 144.78 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "52c64754-fd73-45ff-b7df-84cd09c5b3c1")
 		(property "Reference" "J_out1"
-			(at 114.3 140.208 0)
+			(at 119.38 140.208 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4570,7 +5146,7 @@
 			)
 		)
 		(property "Value" "OUT1"
-			(at 115.062 150.876 0)
+			(at 120.142 150.876 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4581,7 +5157,7 @@
 			)
 		)
 		(property "Footprint" "Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles"
-			(at 116.84 144.78 0)
+			(at 121.92 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4592,7 +5168,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 116.84 144.78 0)
+			(at 121.92 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4603,7 +5179,7 @@
 			)
 		)
 		(property "Description" "Audio Jack, 2 Poles (Mono / TS)"
-			(at 116.84 144.78 0)
+			(at 121.92 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4620,7 +5196,7 @@
 			(uuid "b46cc6fa-c81f-4da7-93f8-6a4f0cecf319")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "J_out1")
 					(unit 1)
@@ -4642,18 +5218,18 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_SPDT")
-		(at 214.63 116.84 0)
+		(at 240.03 105.41 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7713f46d-4002-4da5-8932-e35c1b5b2e83")
 		(property "Reference" "SW_mode1"
-			(at 214.63 107.95 0)
+			(at 240.03 96.52 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4663,7 +5239,7 @@
 			)
 		)
 		(property "Value" "SW_SPDT"
-			(at 214.63 110.49 0)
+			(at 240.03 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4673,7 +5249,7 @@
 			)
 		)
 		(property "Footprint" "MyParts:SW_2MS1T1B1M2QES"
-			(at 214.63 116.84 0)
+			(at 240.03 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4684,7 +5260,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 214.63 124.46 0)
+			(at 240.03 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4695,7 +5271,7 @@
 			)
 		)
 		(property "Description" "Switch, single pole double throw"
-			(at 214.63 116.84 0)
+			(at 240.03 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4715,7 +5291,7 @@
 			(uuid "9ccbef44-db40-4590-a382-879887b15091")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "SW_mode1")
 					(unit 1)
@@ -4729,9 +5305,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "77d8c86f-c461-4b0f-a2af-6a81b69a70f0")
 		(property "Reference" "J_gate_in1"
@@ -4798,7 +5374,7 @@
 			(uuid "3b1b1256-cfce-450c-87d9-fc84d2fc4733")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "J_gate_in1")
 					(unit 1)
@@ -4880,7 +5456,7 @@
 			(uuid "c5ec1892-63ec-4d2d-ac49-0a1264f72b26")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR06")
 					(unit 1)
@@ -4962,7 +5538,7 @@
 			(uuid "9a5b9821-4033-41b9-b8a8-e2ce184fe5e7")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR030")
 					(unit 1)
@@ -5044,7 +5620,7 @@
 			(uuid "ba679ad9-62d8-4bfe-b613-38177ac30867")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR02")
 					(unit 1)
@@ -5126,7 +5702,7 @@
 			(uuid "c3e8aff3-5788-4628-9ba1-318872a38ecb")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR019")
 					(unit 1)
@@ -5208,7 +5784,7 @@
 			(uuid "99a83b0a-c851-45e5-8a2e-0d8d2ebf80ea")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR07")
 					(unit 1)
@@ -5290,7 +5866,7 @@
 			(uuid "bb737b82-aaf5-483c-81db-8e441a6fad5c")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR035")
 					(unit 1)
@@ -5310,9 +5886,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "b5010001-0001-0000-0000-000000000001")
 		(property "Reference" "RVA1"
@@ -5410,7 +5986,7 @@
 			(uuid "b5010001-0001-0000-0000-00000000000c")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "RVA1")
 					(unit 1)
@@ -5511,7 +6087,7 @@
 			(uuid "b5010001-0004-0000-0000-00000000000b")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "R_flt1")
 					(unit 1)
@@ -5614,7 +6190,7 @@
 			(uuid "b5010001-0005-0000-0000-00000000000b")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "C_flt1")
 					(unit 1)
@@ -5702,7 +6278,7 @@
 			(uuid "b5010001-0006-0000-0000-00000000000a")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR010")
 					(unit 1)
@@ -5805,7 +6381,7 @@
 			(uuid "b5010001-0007-0000-0000-00000000000b")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "R_pd1")
 					(unit 1)
@@ -5893,7 +6469,7 @@
 			(uuid "b5010001-0008-0000-0000-00000000000a")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR011")
 					(unit 1)
@@ -5919,9 +6495,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "b5010002-0001-0000-0000-000000000001")
 		(property "Reference" "RVB1"
@@ -6019,7 +6595,7 @@
 			(uuid "b5010002-0001-0000-0000-00000000000c")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "RVB1")
 					(unit 1)
@@ -6120,7 +6696,7 @@
 			(uuid "b5010002-0004-0000-0000-00000000000b")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "R_flt2")
 					(unit 1)
@@ -6223,7 +6799,7 @@
 			(uuid "b5010002-0005-0000-0000-00000000000b")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "C_flt2")
 					(unit 1)
@@ -6311,7 +6887,7 @@
 			(uuid "b5010002-0006-0000-0000-00000000000a")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR022")
 					(unit 1)
@@ -6414,7 +6990,7 @@
 			(uuid "b5010002-0007-0000-0000-00000000000b")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "R_pd2")
 					(unit 1)
@@ -6502,7 +7078,7 @@
 			(uuid "b5010002-0008-0000-0000-00000000000a")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR023")
 					(unit 1)
@@ -6528,9 +7104,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "b5010003-0001-0000-0000-000000000001")
 		(property "Reference" "RVRate1"
@@ -6628,7 +7204,7 @@
 			(uuid "b5010003-0001-0000-0000-00000000000c")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "RVRate1")
 					(unit 1)
@@ -6729,7 +7305,7 @@
 			(uuid "b5010003-0004-0000-0000-00000000000b")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "R_flt3")
 					(unit 1)
@@ -6832,7 +7408,7 @@
 			(uuid "b5010003-0005-0000-0000-00000000000b")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "C_flt3")
 					(unit 1)
@@ -6920,7 +7496,7 @@
 			(uuid "b5010003-0006-0000-0000-00000000000a")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR031")
 					(unit 1)
@@ -7023,7 +7599,7 @@
 			(uuid "b5010003-0007-0000-0000-00000000000b")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "R_pd3")
 					(unit 1)
@@ -7111,7 +7687,7 @@
 			(uuid "b5010003-0008-0000-0000-00000000000a")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR032")
 					(unit 1)
@@ -7137,9 +7713,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "b5010004-0001-0000-0000-000000000001")
 		(property "Reference" "RVLevel1"
@@ -7237,7 +7813,7 @@
 			(uuid "b5010004-0001-0000-0000-00000000000c")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "RVLevel1")
 					(unit 1)
@@ -7338,7 +7914,7 @@
 			(uuid "b5010004-0004-0000-0000-00000000000b")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "R_flt4")
 					(unit 1)
@@ -7441,7 +8017,7 @@
 			(uuid "b5010004-0005-0000-0000-00000000000b")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "C_flt4")
 					(unit 1)
@@ -7529,7 +8105,7 @@
 			(uuid "b5010004-0006-0000-0000-00000000000a")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR036")
 					(unit 1)
@@ -7632,7 +8208,7 @@
 			(uuid "b5010004-0007-0000-0000-00000000000b")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "R_pd4")
 					(unit 1)
@@ -7720,7 +8296,7 @@
 			(uuid "b5010004-0008-0000-0000-00000000000a")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR037")
 					(unit 1)
@@ -7742,17 +8318,17 @@
 	)
 	(symbol
 		(lib_id "Device:RotaryEncoder_Switch")
-		(at 66.04 90.17 0)
+		(at 68.58 92.71 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "b5020000-0001-0000-0000-000000000001")
 		(property "Reference" "SW_enc1"
-			(at 66.04 81.28 0)
+			(at 68.58 83.82 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7762,7 +8338,7 @@
 			)
 		)
 		(property "Value" "Encoder"
-			(at 66.04 99.06 0)
+			(at 68.58 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7772,7 +8348,7 @@
 			)
 		)
 		(property "Footprint" "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm"
-			(at 66.04 90.17 0)
+			(at 68.58 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7783,7 +8359,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 66.04 90.17 0)
+			(at 68.58 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7794,7 +8370,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 66.04 90.17 0)
+			(at 68.58 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7819,7 +8395,7 @@
 			(uuid "b5020000-0001-0000-0000-00000000000e")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "SW_enc1")
 					(unit 1)
@@ -7841,7 +8417,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 57.15 104.14 0)
+		(at 59.69 106.68 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7851,7 +8427,7 @@
 		(dnp no)
 		(uuid "b5020000-0002-0000-0000-000000000001")
 		(property "Reference" "#PWR09"
-			(at 57.15 110.49 0)
+			(at 59.69 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7862,7 +8438,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 57.15 108.204 0)
+			(at 59.69 110.744 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7872,7 +8448,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 57.15 104.14 0)
+			(at 59.69 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7883,7 +8459,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 57.15 104.14 0)
+			(at 59.69 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7894,7 +8470,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 57.15 104.14 0)
+			(at 59.69 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7907,7 +8483,7 @@
 			(uuid "b5020000-0002-0000-0000-00000000000a")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR09")
 					(unit 1)
@@ -7929,7 +8505,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 76.2 104.14 0)
+		(at 78.74 106.68 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7939,7 +8515,7 @@
 		(dnp no)
 		(uuid "b5020000-0003-0000-0000-000000000001")
 		(property "Reference" "#PWR016"
-			(at 76.2 110.49 0)
+			(at 78.74 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7950,7 +8526,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 76.2 107.95 0)
+			(at 78.74 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7960,7 +8536,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 76.2 104.14 0)
+			(at 78.74 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7971,7 +8547,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 76.2 104.14 0)
+			(at 78.74 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7982,7 +8558,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 76.2 104.14 0)
+			(at 78.74 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7995,7 +8571,7 @@
 			(uuid "b5020000-0003-0000-0000-00000000000a")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR016")
 					(unit 1)
@@ -8017,7 +8593,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 36.83 99.06 0)
+		(at 39.37 101.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8027,7 +8603,7 @@
 		(dnp no)
 		(uuid "b5020000-0004-0000-0000-000000000001")
 		(property "Reference" "C_enc_a1"
-			(at 24.892 97.79 0)
+			(at 27.432 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8038,7 +8614,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 26.67 100.076 0)
+			(at 29.21 102.616 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8049,7 +8625,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 36.83 99.06 0)
+			(at 39.37 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8060,7 +8636,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 36.83 99.06 0)
+			(at 39.37 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8071,7 +8647,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 36.83 99.06 0)
+			(at 39.37 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8081,7 +8657,7 @@
 			)
 		)
 		(property "LCSC" "C14663"
-			(at 36.83 99.06 0)
+			(at 39.37 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8098,7 +8674,7 @@
 			(uuid "b5020000-0004-0000-0000-00000000000b")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "C_enc_a1")
 					(unit 1)
@@ -8120,7 +8696,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 36.83 104.14 0)
+		(at 39.37 106.68 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8130,7 +8706,7 @@
 		(dnp no)
 		(uuid "b5020000-0005-0000-0000-000000000001")
 		(property "Reference" "#PWR03"
-			(at 36.83 110.49 0)
+			(at 39.37 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8141,7 +8717,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 36.83 108.204 0)
+			(at 39.37 110.744 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8151,7 +8727,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 36.83 104.14 0)
+			(at 39.37 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8162,7 +8738,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 36.83 104.14 0)
+			(at 39.37 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8173,7 +8749,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 36.83 104.14 0)
+			(at 39.37 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8186,7 +8762,7 @@
 			(uuid "b5020000-0005-0000-0000-00000000000a")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR03")
 					(unit 1)
@@ -8208,7 +8784,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 43.18 99.06 0)
+		(at 45.72 101.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8218,7 +8794,7 @@
 		(dnp no)
 		(uuid "b5020000-0006-0000-0000-000000000001")
 		(property "Reference" "C_enc_b1"
-			(at 46.228 98.044 0)
+			(at 48.768 100.584 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8229,7 +8805,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 47.244 100.33 0)
+			(at 49.784 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8240,7 +8816,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 43.18 99.06 0)
+			(at 45.72 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8251,7 +8827,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 43.18 99.06 0)
+			(at 45.72 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8262,7 +8838,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 43.18 99.06 0)
+			(at 45.72 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8272,7 +8848,7 @@
 			)
 		)
 		(property "LCSC" "C14663"
-			(at 43.18 99.06 0)
+			(at 45.72 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8289,7 +8865,7 @@
 			(uuid "b5020000-0006-0000-0000-00000000000b")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "C_enc_b1")
 					(unit 1)
@@ -8311,7 +8887,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 43.18 104.14 0)
+		(at 45.72 106.68 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8321,7 +8897,7 @@
 		(dnp no)
 		(uuid "b5020000-0007-0000-0000-000000000001")
 		(property "Reference" "#PWR08"
-			(at 43.18 110.49 0)
+			(at 45.72 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8332,7 +8908,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 43.18 108.204 0)
+			(at 45.72 110.744 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8342,7 +8918,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 43.18 104.14 0)
+			(at 45.72 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8353,7 +8929,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 43.18 104.14 0)
+			(at 45.72 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8364,7 +8940,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 43.18 104.14 0)
+			(at 45.72 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8377,7 +8953,7 @@
 			(uuid "b5020000-0007-0000-0000-00000000000a")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR08")
 					(unit 1)
@@ -8399,7 +8975,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 82.55 93.98 0)
+		(at 85.09 96.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8409,7 +8985,7 @@
 		(dnp no)
 		(uuid "b5020000-0008-0000-0000-000000000001")
 		(property "Reference" "C_enc_sw1"
-			(at 86.36 92.71 0)
+			(at 88.9 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8420,7 +8996,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 86.36 95.25 0)
+			(at 88.9 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8431,7 +9007,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 82.55 93.98 0)
+			(at 85.09 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8442,7 +9018,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 82.55 93.98 0)
+			(at 85.09 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8453,7 +9029,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 82.55 93.98 0)
+			(at 85.09 96.52 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8463,7 +9039,7 @@
 			)
 		)
 		(property "LCSC" "C14663"
-			(at 82.55 93.98 0)
+			(at 85.09 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8480,7 +9056,7 @@
 			(uuid "b5020000-0008-0000-0000-00000000000b")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "C_enc_sw1")
 					(unit 1)
@@ -8502,7 +9078,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 82.55 104.14 0)
+		(at 85.09 106.68 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8512,7 +9088,7 @@
 		(dnp no)
 		(uuid "b5020000-0009-0000-0000-000000000001")
 		(property "Reference" "#PWR017"
-			(at 82.55 110.49 0)
+			(at 85.09 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8523,7 +9099,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 82.55 107.95 0)
+			(at 85.09 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8533,7 +9109,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 82.55 104.14 0)
+			(at 85.09 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8544,7 +9120,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 82.55 104.14 0)
+			(at 85.09 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8555,7 +9131,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 82.55 104.14 0)
+			(at 85.09 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8568,7 +9144,7 @@
 			(uuid "b5020000-0009-0000-0000-00000000000a")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR017")
 					(unit 1)
@@ -8590,17 +9166,17 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x04")
-		(at 148.59 99.06 0)
+		(at 161.29 102.87 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "b5030000-0001-0000-0000-000000000001")
 		(property "Reference" "J_disp1"
-			(at 154.696 98.478 0)
+			(at 167.396 102.288 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8610,7 +9186,7 @@
 			)
 		)
 		(property "Value" "TM1637"
-			(at 154.442 101.018 0)
+			(at 167.142 104.828 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8620,7 +9196,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
-			(at 148.59 99.06 0)
+			(at 161.29 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8631,7 +9207,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 148.59 99.06 0)
+			(at 161.29 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8642,7 +9218,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 148.59 99.06 0)
+			(at 161.29 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8664,7 +9240,7 @@
 			(uuid "b5030000-0001-0000-0000-00000000000d")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "J_disp1")
 					(unit 1)
@@ -8686,7 +9262,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 139.7 106.68 0)
+		(at 152.4 114.3 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8696,7 +9272,7 @@
 		(dnp no)
 		(uuid "b5030000-0003-0000-0000-000000000001")
 		(property "Reference" "#PWR025"
-			(at 139.7 113.03 0)
+			(at 152.4 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8707,7 +9283,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 139.7 110.998 0)
+			(at 152.4 118.618 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8717,7 +9293,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 139.7 106.68 0)
+			(at 152.4 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8728,7 +9304,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 139.7 106.68 0)
+			(at 152.4 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8739,7 +9315,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 139.7 106.68 0)
+			(at 152.4 114.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8752,7 +9328,7 @@
 			(uuid "b5030000-0003-0000-0000-00000000000a")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR025")
 					(unit 1)
@@ -8774,7 +9350,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 135.89 90.17 0)
+		(at 148.59 92.71 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8784,7 +9360,7 @@
 		(dnp no)
 		(uuid "b5030000-0004-0000-0000-000000000001")
 		(property "Reference" "R_dio1"
-			(at 128.016 88.9 0)
+			(at 140.716 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8795,7 +9371,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 130.81 91.186 0)
+			(at 143.51 93.726 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8806,7 +9382,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 135.89 90.17 0)
+			(at 148.59 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8817,7 +9393,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 135.89 90.17 0)
+			(at 148.59 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8828,7 +9404,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 135.89 90.17 0)
+			(at 148.59 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8838,7 +9414,7 @@
 			)
 		)
 		(property "LCSC" "C25804"
-			(at 135.89 90.17 0)
+			(at 148.59 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8855,7 +9431,7 @@
 			(uuid "b5030000-0004-0000-0000-00000000000b")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "R_dio1")
 					(unit 1)
@@ -8943,7 +9519,7 @@
 			(uuid "b3eb2872-e140-4edf-9a37-5da52af4d3b0")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR04")
 					(unit 1)
@@ -8959,7 +9535,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 109.22 149.86 0)
+		(at 114.3 149.86 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8969,7 +9545,7 @@
 		(dnp no)
 		(uuid "b6dd1dae-8091-4050-98f7-442f0f998f13")
 		(property "Reference" "#PWR020"
-			(at 109.22 156.21 0)
+			(at 114.3 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8980,7 +9556,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 109.22 153.924 0)
+			(at 114.3 153.924 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8990,7 +9566,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 109.22 149.86 0)
+			(at 114.3 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9001,7 +9577,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 109.22 149.86 0)
+			(at 114.3 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9012,7 +9588,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 109.22 149.86 0)
+			(at 114.3 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9025,7 +9601,7 @@
 			(uuid "5ce9a300-1582-43da-8bc5-87efc8ed674d")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR020")
 					(unit 1)
@@ -9047,7 +9623,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 205.74 120.65 0)
+		(at 231.14 109.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9057,7 +9633,7 @@
 		(dnp no)
 		(uuid "bbe6c4da-7267-4c61-a1ad-531076d8ae37")
 		(property "Reference" "#PWR033"
-			(at 205.74 127 0)
+			(at 231.14 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9068,7 +9644,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 205.74 124.46 0)
+			(at 231.14 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9078,7 +9654,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 205.74 120.65 0)
+			(at 231.14 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9089,7 +9665,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 205.74 120.65 0)
+			(at 231.14 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9100,7 +9676,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 205.74 120.65 0)
+			(at 231.14 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9113,7 +9689,7 @@
 			(uuid "c8c11ef5-0ee7-4144-9218-62c77e9273a2")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR033")
 					(unit 1)
@@ -9127,9 +9703,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "c7b79c96-4f00-4a9a-965e-e5c4fade1aca")
 		(property "Reference" "J_cvb1"
@@ -9196,7 +9772,7 @@
 			(uuid "6a82b330-b115-4a99-b8f2-41e8c03bbcc4")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "J_cvb1")
 					(unit 1)
@@ -9278,7 +9854,7 @@
 			(uuid "6395f95b-336f-4c54-b5a3-26ec4eafbd22")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR012")
 					(unit 1)
@@ -9294,17 +9870,17 @@
 	)
 	(symbol
 		(lib_id "Connector_Audio:AudioJack2")
-		(at 151.13 163.83 180)
+		(at 156.21 163.83 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "d8298f57-8bab-4e60-8f01-9320f1349153")
 		(property "Reference" "J_gate_out1"
-			(at 146.558 159.004 0)
+			(at 151.638 159.004 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9315,7 +9891,7 @@
 			)
 		)
 		(property "Value" "GATE_OUT"
-			(at 147.32 169.926 0)
+			(at 152.4 169.926 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9326,7 +9902,7 @@
 			)
 		)
 		(property "Footprint" "Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles"
-			(at 151.13 163.83 0)
+			(at 156.21 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9337,7 +9913,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 151.13 163.83 0)
+			(at 156.21 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9348,7 +9924,7 @@
 			)
 		)
 		(property "Description" "Audio Jack, 2 Poles (Mono / TS)"
-			(at 151.13 163.83 0)
+			(at 156.21 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9365,7 +9941,7 @@
 			(uuid "149318cc-20ab-4a11-b4de-413ca5ec4699")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "J_gate_out1")
 					(unit 1)
@@ -9453,7 +10029,7 @@
 			(uuid "ef224b56-ae8d-42e2-8801-cb613a085fba")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR015")
 					(unit 1)
@@ -9535,7 +10111,7 @@
 			(uuid "7f8eccf9-9cf8-4804-bc58-4f3090a1d37a")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR034")
 					(unit 1)
@@ -9551,17 +10127,17 @@
 	)
 	(symbol
 		(lib_id "Connector_Audio:AudioJack2")
-		(at 151.13 144.78 180)
+		(at 156.21 144.78 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "dec06bf1-69e2-4f85-bd62-17a08d99ea0d")
 		(property "Reference" "J_out2"
-			(at 148.844 140.208 0)
+			(at 153.924 140.208 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9572,7 +10148,7 @@
 			)
 		)
 		(property "Value" "OUT2"
-			(at 149.606 150.622 0)
+			(at 154.686 150.622 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9583,7 +10159,7 @@
 			)
 		)
 		(property "Footprint" "Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles"
-			(at 151.13 144.78 0)
+			(at 156.21 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9594,7 +10170,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 151.13 144.78 0)
+			(at 156.21 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9605,7 +10181,7 @@
 			)
 		)
 		(property "Description" "Audio Jack, 2 Poles (Mono / TS)"
-			(at 151.13 144.78 0)
+			(at 156.21 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9622,7 +10198,7 @@
 			(uuid "9b26e578-fa10-4780-8dee-569f4e60493f")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "J_out2")
 					(unit 1)
@@ -9648,9 +10224,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "e0188a7c-59e4-4f1e-850a-3680a07dfd4c")
 		(property "Reference" "J_clk1"
@@ -9717,7 +10293,7 @@
 			(uuid "d9fac22f-3120-4537-ad77-b92d6685fe10")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "J_clk1")
 					(unit 1)
@@ -9799,7 +10375,7 @@
 			(uuid "ce71d6f7-be1a-413a-9263-9d5463e3894a")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR014")
 					(unit 1)
@@ -9881,7 +10457,7 @@
 			(uuid "f65caaa1-d4bf-4e37-8d2a-ed6c60ea2428")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR01")
 					(unit 1)
@@ -9897,7 +10473,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 135.89 85.09 0)
+		(at 148.59 88.9 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9907,7 +10483,7 @@
 		(dnp no)
 		(uuid "e89e0f5f-278e-4c5a-8ca0-85a233833f1f")
 		(property "Reference" "#PWR024"
-			(at 135.89 81.28 0)
+			(at 148.59 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9918,7 +10494,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 135.636 81.026 0)
+			(at 148.336 84.836 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9928,7 +10504,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 135.89 85.09 0)
+			(at 148.59 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9939,7 +10515,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 135.89 85.09 0)
+			(at 148.59 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9950,7 +10526,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 135.89 85.09 0)
+			(at 148.59 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9963,7 +10539,7 @@
 			(uuid "1fafb658-fd7f-4da2-8493-acd23a3520ab")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "#PWR024")
 					(unit 1)
@@ -9979,17 +10555,17 @@
 	)
 	(symbol
 		(lib_id "Connector_Audio:AudioJack2")
-		(at 116.84 163.83 180)
+		(at 121.92 163.83 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "eff654e6-b71e-447c-9f1c-e1d885e164c2")
 		(property "Reference" "J_cv_out1"
-			(at 112.776 159.004 0)
+			(at 117.856 159.004 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10000,7 +10576,7 @@
 			)
 		)
 		(property "Value" "CV_OUT"
-			(at 114.3 170.18 0)
+			(at 119.38 170.18 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10011,7 +10587,7 @@
 			)
 		)
 		(property "Footprint" "Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles"
-			(at 116.84 163.83 0)
+			(at 121.92 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10022,7 +10598,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 116.84 163.83 0)
+			(at 121.92 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10033,7 +10609,7 @@
 			)
 		)
 		(property "Description" "Audio Jack, 2 Poles (Mono / TS)"
-			(at 116.84 163.83 0)
+			(at 121.92 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10050,7 +10626,7 @@
 			(uuid "69bb234d-66d1-4f18-b955-fba313c29392")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "J_cv_out1")
 					(unit 1)
@@ -10076,9 +10652,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "f6031f01-a489-4c2a-89fd-4435586d4df7")
 		(property "Reference" "J_cva1"
@@ -10145,7 +10721,7 @@
 			(uuid "f2effac4-326c-4e53-8a54-8d908632e777")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/a0000000-0005-0000-0000-000000000001"
 					(reference "J_cva1")
 					(unit 1)

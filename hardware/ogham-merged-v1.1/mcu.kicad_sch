@@ -6,11 +6,134 @@
 	(paper "A3")
 	(title_block
 		(title "Keeos Ogham — MCU (Daisy Seed)")
-		(date "2026-07-24")
-		(rev "1.0")
+		(date "2026-11-16")
+		(rev "1.1")
 		(company "Keeos")
 	)
 	(lib_symbols
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:C"
 			(pin_numbers
 				(hide yes)
@@ -148,6 +271,146 @@
 				(pin passive line
 					(at 0 -3.81 90)
 					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
 					(name ""
 						(effects
 							(font
@@ -1531,7 +1794,7 @@
 		)
 		(uuid "4bcfa9a6-4bc5-4ece-b84c-cc19b7309e86")
 	)
-	(text "Daisy Seed Module — STM32H750 + PCM3060 stereo codec\nAudio OUT on pins 18/19; codec inputs (16/17) unused\nADC on pins 22-28; DAC1 on pin 30 (DAC2 / pin 29 spare)"
+	(text "Daisy Seed Module — STM32H750 + PCM3060 stereo codec\nAudio out pins 18/19 (16/17 unused); ADC 22-28; DAC1 30"
 		(exclude_from_sim no)
 		(at 137.16 42.418 0)
 		(effects
@@ -1543,7 +1806,7 @@
 		)
 		(uuid "e1000001-0001-0001-0001-000000000001")
 	)
-	(text "GPIO Pin Assignments:\n  D0 (pin 1) = ENC_A        D5 (pin 6) = GATE_IN\n  D1 (pin 2) = ENC_B        D6 (pin 7) = CLK_IN\n  D2 (pin 3) = ENC_SW       D7 (pin 8) = GATE_OUT\n  D8 (pin 9) = MODE_SW      D9 (pin 10) = TM1637_CLK\n  D10 (pin 11) = TM1637_DIO\n\nADC Pin Assignments:\n  D15/A0 (pin 22) = POT_A      D19/A4 (pin 26) = CV_A\n  D16/A1 (pin 23) = POT_B      D20/A5 (pin 27) = CV_B\n  D17/A2 (pin 24) = POT_RATE   D21/A6 (pin 28) = VOCT_ADC\n  D18/A3 (pin 25) = POT_TONE   D23/DAC1 (pin 30) = CV_OUT_DAC\n\nSpare: pins 4, 5, 12-15, 31-37 (no-connect)"
+	(text "GPIO: D0-D2 (pins 1-3) ENC_A/B/SW, D5 (6) GATE_IN, D6 (7) CLK_IN,\nD7 (8) GATE_OUT, D8 (9) MODE_SW, D9/D10 (10/11) TM1637_CLK/DIO\nADC: A0-A3 (22-25) POT_A/B/RATE/TONE, A4/A5 (26/27) CV_A/B,\nA6 (28) VOCT_ADC; DAC1 (30) CV_OUT_DAC. Spare: 4, 5, 12, 13, 15, 31-37\nD13 (14) = board-rev strap, R_rev1 1k to GND (LOW on v1.1, HIGH on v1.0)"
 		(exclude_from_sim no)
 		(at 195.834 141.478 0)
 		(effects
@@ -1564,6 +1827,18 @@
 			(justify left)
 		)
 		(uuid "e1000003-0001-0001-0001-000000000001")
+	)
+	(junction
+		(at 156.21 123.19)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0b059917-f2e5-4b9e-b983-4fe93237bfb0")
+	)
+	(junction
+		(at 127 96.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c1c6238e-258e-4562-9b97-8502e7a3a82a")
 	)
 	(no_connect
 		(at 101.6 146.05)
@@ -1616,10 +1891,6 @@
 	(no_connect
 		(at 152.4 125.73)
 		(uuid "95314194-6d35-4c46-967a-89ecf4a6cef4")
-	)
-	(no_connect
-		(at 152.4 123.19)
-		(uuid "c6a545a9-6cc9-47f6-8b97-33681b3fa2f3")
 	)
 	(no_connect
 		(at 152.4 153.67)
@@ -1745,6 +2016,16 @@
 	)
 	(wire
 		(pts
+			(xy 158.75 123.19) (xy 156.21 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "520bf9d3-6465-4506-a9fd-000c0fe98169")
+	)
+	(wire
+		(pts
 			(xy 152.4 161.29) (xy 158.75 161.29)
 		)
 		(stroke
@@ -1752,6 +2033,16 @@
 			(type default)
 		)
 		(uuid "530dde0f-370c-47a6-83b7-3f96d6970d33")
+	)
+	(wire
+		(pts
+			(xy 166.37 123.19) (xy 166.37 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "53c6894f-fb90-40d3-9c94-43319f6ac4b9")
 	)
 	(wire
 		(pts
@@ -1785,6 +2076,16 @@
 	)
 	(wire
 		(pts
+			(xy 127 96.52) (xy 127 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "70058000-e89e-401c-843a-34885bbe318b")
+	)
+	(wire
+		(pts
 			(xy 152.4 143.51) (xy 160.02 143.51)
 		)
 		(stroke
@@ -1792,6 +2093,16 @@
 			(type default)
 		)
 		(uuid "7a1663ac-ada6-4065-b51e-e1117db9b60a")
+	)
+	(wire
+		(pts
+			(xy 156.21 123.19) (xy 152.4 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8862c137-918a-42ed-a4df-c16c9b397cca")
 	)
 	(wire
 		(pts
@@ -1812,6 +2123,16 @@
 			(type default)
 		)
 		(uuid "89b3c2fd-d827-4b4e-9e8a-c9b5d31f9298")
+	)
+	(wire
+		(pts
+			(xy 156.21 119.38) (xy 156.21 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8d1e2769-2a84-45d4-ae8a-ba7d249d0df8")
 	)
 	(wire
 		(pts
@@ -1865,7 +2186,7 @@
 	)
 	(wire
 		(pts
-			(xy 127 95.25) (xy 127 100.33)
+			(xy 127 95.25) (xy 127 96.52)
 		)
 		(stroke
 			(width 0)
@@ -1932,6 +2253,16 @@
 			(type default)
 		)
 		(uuid "e8cfe55c-5ba8-4ad3-98f0-06e1d696a11b")
+	)
+	(wire
+		(pts
+			(xy 160.02 119.38) (xy 156.21 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f25f66e1-bfe8-4a3f-a914-5b46dca2c0e8")
 	)
 	(global_label "POT_LEVEL"
 		(shape input)
@@ -2014,6 +2345,29 @@
 		(uuid "360a1aee-7505-422d-a666-082a0d3cbe00")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 93.98 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "BOARD_REV"
+		(shape output)
+		(at 160.02 119.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.1588)
+			)
+			(justify left)
+		)
+		(uuid "44c78152-1fdb-4c04-abf4-eb58c65c749b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 160.02 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2554,9 +2908,88 @@
 			(uuid "49c0c38f-27dc-48b9-bf8a-d977d714cb86")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0002-0000-0000-000000000001"
 					(reference "C10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 127 96.52 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "586ec543-254e-425a-a2cd-dabc3e198e39")
+		(property "Reference" "TP6"
+			(at 132.842 96.52 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 134.874 93.218 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 127 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 127 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 127 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e02bc770-7c30-4b5f-9a1c-254c8a30e292")
+		)
+		(instances
+			(project "ogham-merged-v1.1"
+				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0002-0000-0000-000000000001"
+					(reference "TP6")
 					(unit 1)
 				)
 			)
@@ -2631,7 +3064,7 @@
 			(uuid "148d0ea7-7416-4157-9482-3b4add2f0d51")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0002-0000-0000-000000000001"
 					(reference "#PWR049")
 					(unit 1)
@@ -2646,6 +3079,82 @@
 			(project "ogham-logic-v2.0"
 				(path "/bb735c4d-1b56-44f5-a74b-5bf561e488aa/a0000000-0002-0000-0000-000000000001"
 					(reference "#PWR014")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 166.37 125.73 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "84f10bf8-53a9-495b-b52e-2c964a7208d0")
+		(property "Reference" "#PWR0108"
+			(at 166.37 128.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 166.37 129.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 166.37 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 166.37 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 166.37 125.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "88d952c8-0706-43e0-a235-03ac5f0d6066")
+		)
+		(instances
+			(project "ogham-merged-v1.1"
+				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0002-0000-0000-000000000001"
+					(reference "#PWR0108")
 					(unit 1)
 				)
 			)
@@ -2719,7 +3228,7 @@
 			(uuid "b1ded6c9-2941-4103-88ad-5f8b812f3575")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0002-0000-0000-000000000001"
 					(reference "#PWR048")
 					(unit 1)
@@ -2796,7 +3305,7 @@
 			(uuid "03c17af3-1204-488d-b757-d07cc7472a72")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0002-0000-0000-000000000001"
 					(reference "#PWR051")
 					(unit 1)
@@ -2822,9 +3331,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "9f32fb6a-04f8-4891-ae83-8e451752e5f8")
 		(property "Reference" "A1"
@@ -3003,7 +3512,7 @@
 			(uuid "a67ae167-6b09-4186-8547-5ca7a227ae99")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0002-0000-0000-000000000001"
 					(reference "A1")
 					(unit 1)
@@ -3018,6 +3527,96 @@
 			(project "ogham-logic-v2.0"
 				(path "/bb735c4d-1b56-44f5-a74b-5bf561e488aa/a0000000-0002-0000-0000-000000000001"
 					(reference "A1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 162.56 123.19 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b12cd7ff-1ef3-412f-b1e6-f34460db3ab9")
+		(property "Reference" "R_rev1"
+			(at 162.306 125.476 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 162.306 127.508 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 162.56 124.968 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 162.56 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 162.56 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 162.56 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "28614c97-c8b1-4c2f-a895-8ef134e570c5")
+		)
+		(pin "2"
+			(uuid "b85badb6-ede9-44e3-bbe9-5b69f4e208c2")
+		)
+		(instances
+			(project "ogham-merged-v1.1"
+				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0002-0000-0000-000000000001"
+					(reference "R_rev1")
 					(unit 1)
 				)
 			)
@@ -3046,7 +3645,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 128.778 90.424 0)
+			(at 127.508 91.186 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3092,7 +3691,7 @@
 			(uuid "177c39e3-dfd2-4071-952b-3d89275765ce")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0002-0000-0000-000000000001"
 					(reference "#PWR050")
 					(unit 1)
@@ -3180,7 +3779,7 @@
 			(uuid "14491e9d-853d-4e5d-9708-63ccccb94f04")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0002-0000-0000-000000000001"
 					(reference "#PWR053")
 					(unit 1)
@@ -3285,7 +3884,7 @@
 			(uuid "4ef870b5-ea62-4ae8-8d88-0d0cb1e249b4")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0002-0000-0000-000000000001"
 					(reference "C7")
 					(unit 1)
@@ -3375,7 +3974,7 @@
 			(uuid "1d1efd59-159a-4b20-988d-b696c963daba")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0002-0000-0000-000000000001"
 					(reference "#PWR052")
 					(unit 1)
@@ -3479,7 +4078,7 @@
 			(uuid "e1000302-0001-0001-0001-000000000001")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0002-0000-0000-000000000001"
 					(reference "C8")
 					(unit 1)
@@ -3567,7 +4166,7 @@
 			(uuid "e1000306-0001-0001-0001-000000000001")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0002-0000-0000-000000000001"
 					(reference "#PWR055")
 					(unit 1)

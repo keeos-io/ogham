@@ -6,11 +6,134 @@
 	(paper "A4")
 	(title_block
 		(title "Keeos Ogham — Power Supply")
-		(date "2026-07-24")
-		(rev "1.0")
+		(date "2026-11-16")
+		(rev "1.1")
 		(company "Keeos")
 	)
 	(lib_symbols
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector_Generic:Conn_02x05_Odd_Even"
 			(pin_names
 				(offset 1.016)
@@ -2324,7 +2447,7 @@
 	)
 	(text "U1 LM4040-5.0 shunt reference, biased by R1 (10k) from -12V,\ndecoupled by C9 (100nF). Sets the +2.5V CV mid-rail offset."
 		(exclude_from_sim no)
-		(at 59.224 168.69 0)
+		(at 59.436 163.068 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2333,7 +2456,7 @@
 		)
 		(uuid "8a8568c3-e97a-4229-af98-d16c51171421")
 	)
-	(text "EURORACK POWER SUPPLY\n+12V -> D8 (SS14) -> VIN_SEED -> Daisy Seed VIN (onboard TPS6217 buck, 5-17V in)\n+12V -> U2 (L7805, D2PAK) -> +5V  for TM1637 display, U5, U6, D6 clamp\n+/-12V reverse-protected (D1/D2, SS14) + ferrite-filtered (FB1/FB2)\n-5V shunt reference (U1) -> CV summing offset (see cv_io)"
+	(text "EURORACK POWER: +/-12V via D1/D2 (SS14) + FB1/FB2; U1 -> -5V CV offset\n+12V -> D8 -> Seed VIN (onboard buck); +12V -> U2 L7805 -> +5V"
 		(exclude_from_sim no)
 		(at 35.306 46.99 0)
 		(effects
@@ -2344,7 +2467,7 @@
 		)
 		(uuid "b1000000-0001-0000-0000-000000000000")
 	)
-	(text "D8 (SS14): series Schottky, +12V -> VIN_SEED.\nIsolates Seed VIN from the +5V rail (fixes USB+Eurorack contention)\nand blocks backfeed to the +12V bus. VIN ~11.6V.\nSeed generates its own +3V3 internally."
+	(text "D8 (SS14): +12V -> VIN_SEED (~11.6V); Seed makes its own +3V3.\nStops USB/Eurorack contention on +5V and backfeed to +12V."
 		(exclude_from_sim no)
 		(at 209.55 114.808 0)
 		(effects
@@ -2355,18 +2478,7 @@
 		)
 		(uuid "b1000000-00c0-0000-0000-000000000000")
 	)
-	(text "C5: 10uF 16V tantalum, THT, HAND-SOLDERED (not in the JLC SMT run).\nTantalum chosen deliberately - controlled ESR keeps U2 stable."
-		(exclude_from_sim no)
-		(at 59.224 161.832 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b942e747-4312-4993-ab8c-10d291ebbac5")
-	)
-	(text "U2 load = TM1637 display + U5 + U6 only (~0.2W).\nTab = GND, solid zone connect + 16 thermal vias."
+	(text "U2 load: display (<=60mA) + U5 + U6, ~0.45W max.\nTab = GND, solid zone connect + 16 thermal vias."
 		(exclude_from_sim no)
 		(at 59.436 143.764 0)
 		(effects
@@ -2377,7 +2489,7 @@
 		)
 		(uuid "ba5972bb-ea64-4fdf-917a-e35df152d21f")
 	)
-	(text "C2/C4 bulk + bypass on +12V; C1/C3 on -12V; C6 on +5V.\nC1/C2 = 10uF 50V X7R ceramic, non-polar\n(tantalum was over-derated on a 12V rail)."
+	(text "C2/C4 on +12V; C1/C3 on -12V; C6 on +5V.\nC1/C2 = 10uF 50V X7R (tantalum was over-derated)."
 		(exclude_from_sim no)
 		(at 59.436 153.764 0)
 		(effects
@@ -2417,6 +2529,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "40210237-c94b-4ec5-ac8d-7f179454a2a2")
+	)
+	(junction
+		(at 151.13 92.71)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "632210c3-4fe2-4456-a2ad-d341ba446a55")
 	)
 	(junction
 		(at 99.06 113.03)
@@ -2501,12 +2619,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ef918643-a7ae-4c55-8850-821ad3deabb8")
-	)
-	(junction
-		(at 151.13 92.71)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "f539a3f2-579f-4477-bb6e-3289df770191")
 	)
 	(junction
 		(at 87.63 115.57)
@@ -3196,7 +3308,7 @@
 	)
 	(wire
 		(pts
-			(xy 154.94 97.79) (xy 154.94 92.71)
+			(xy 154.94 95.25) (xy 154.94 92.71)
 		)
 		(stroke
 			(width 0)
@@ -3296,6 +3408,42 @@
 	)
 	(global_label "VREF_NEG5V"
 		(shape output)
+		(at 233.68 144.78 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "aec5502e-e354-479b-8529-0d205ae4b6f3")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 233.68 159.3766 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 237.5218 144.78 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "VREF_NEG5V"
+		(shape output)
 		(at 187.96 82.55 0)
 		(fields_autoplaced yes)
 		(effects
@@ -3363,6 +3511,160 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 259.08 144.78 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "0ff93a00-0cca-42e2-8e97-31ca3d98eaa1")
+		(property "Reference" "TP4"
+			(at 257.302 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "-12V"
+			(at 252.476 141.478 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 264.16 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 264.16 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 259.08 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "659feb82-8f92-45f4-87bf-5143bed78933")
+		)
+		(instances
+			(project "ogham-merged-v1.1"
+				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
+					(reference "TP4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 220.98 144.78 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2df5b589-2884-47ca-a1e6-c81bbc349b36")
+		(property "Reference" "#PWR054"
+			(at 220.98 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 220.98 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 220.98 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 220.98 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 220.98 144.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "88b2f2e0-a0c6-43ea-9826-8ff0ecb49c3a")
+		)
+		(instances
+			(project "ogham-merged-v1.1"
+				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
+					(reference "#PWR054")
+					(unit 1)
+				)
 			)
 		)
 	)
@@ -3435,7 +3737,7 @@
 			(uuid "0c4e2f7d-0a65-4114-8efa-b9192143c026")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "#FLG05")
 					(unit 1)
@@ -3525,9 +3827,87 @@
 			(uuid "2f1ae28f-8b97-4a96-9753-ba47ede43bba")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "D8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 270.51 144.78 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "66561c9d-7f75-4fe4-91ae-4e978f2c9527")
+		(property "Reference" "TP5"
+			(at 268.732 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "+12V"
+			(at 263.906 141.478 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 275.59 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 275.59 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 270.51 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8aba5b49-26cd-4ed5-aaa8-7b39162bb241")
+		)
+		(instances
+			(project "ogham-merged-v1.1"
+				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
+					(reference "TP5")
 					(unit 1)
 				)
 			)
@@ -3617,7 +3997,7 @@
 			(uuid "3e0e4e97-c95e-4d9e-b207-35a6945955ab")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "C2")
 					(unit 1)
@@ -3694,7 +4074,7 @@
 			(uuid "2b67dc85-b52e-4d71-9550-24581dc08d7a")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "#FLG01")
 					(unit 1)
@@ -3709,6 +4089,162 @@
 			(project "ogham-logic-v2.0"
 				(path "/bb735c4d-1b56-44f5-a74b-5bf561e488aa/a0000000-0001-0000-0000-000000000001"
 					(reference "#FLG01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 246.38 144.78 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "79489162-33a6-428d-8ce7-76ce7a28840c")
+		(property "Reference" "TP3"
+			(at 244.602 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "+5V"
+			(at 240.792 141.478 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 251.46 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 246.38 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f5613d0e-b79a-4cd2-94f9-931c8a87f7c4")
+		)
+		(instances
+			(project "ogham-merged-v1.1"
+				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
+					(reference "TP3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 220.98 144.78 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "81dea47d-c204-4323-985d-c9750aef16f6")
+		(property "Reference" "TP1"
+			(at 219.202 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 215.392 141.478 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 226.06 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 226.06 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 220.98 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "62e64565-088d-478d-a4e6-02b8dfb1f67c")
+		)
+		(instances
+			(project "ogham-merged-v1.1"
+				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
+					(reference "TP1")
 					(unit 1)
 				)
 			)
@@ -3798,7 +4334,7 @@
 			(uuid "baa71881-cd51-4607-b467-8b064ef33d9f")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "C9")
 					(unit 1)
@@ -3812,9 +4348,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "b1000000-0002-0000-0000-000000000000")
 		(property "Reference" "J1"
@@ -3900,7 +4436,7 @@
 			(uuid "b1000000-000c-0000-0000-000000000000")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "J1")
 					(unit 1)
@@ -4002,7 +4538,7 @@
 			(uuid "b1000000-0015-0000-0000-000000000000")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "D2")
 					(unit 1)
@@ -4105,7 +4641,7 @@
 			(uuid "b1000000-0019-0000-0000-000000000000")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "FB2")
 					(unit 1)
@@ -4193,7 +4729,7 @@
 			(uuid "b1000000-001c-0000-0000-000000000000")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "#PWR040")
 					(unit 1)
@@ -4281,7 +4817,7 @@
 			(uuid "b1000000-0024-0000-0000-000000000000")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "#PWR041")
 					(unit 1)
@@ -4384,7 +4920,7 @@
 			(uuid "b1000000-0028-0000-0000-000000000000")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "C4")
 					(unit 1)
@@ -4472,7 +5008,7 @@
 			(uuid "b1000000-0035-0000-0000-000000000000")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "#PWR045")
 					(unit 1)
@@ -4560,7 +5096,7 @@
 			(uuid "b1000000-0039-0000-0000-000000000000")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "#PWR046")
 					(unit 1)
@@ -4586,9 +5122,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "b1000000-003c-0000-0000-000000000000")
 		(property "Reference" "C5"
@@ -4663,7 +5199,7 @@
 			(uuid "b1000000-003e-0000-0000-000000000000")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "C5")
 					(unit 1)
@@ -4751,7 +5287,7 @@
 			(uuid "b1000000-0041-0000-0000-000000000000")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "#PWR047")
 					(unit 1)
@@ -4855,7 +5391,7 @@
 			(uuid "b1000000-0045-0000-0000-000000000000")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "C6")
 					(unit 1)
@@ -4957,7 +5493,7 @@
 			(uuid "b1000000-0079-0000-0000-000000000000")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "D1")
 					(unit 1)
@@ -5060,7 +5596,7 @@
 			(uuid "b1000000-007d-0000-0000-000000000000")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "FB1")
 					(unit 1)
@@ -5082,7 +5618,7 @@
 	)
 	(symbol
 		(lib_id "power:-12V")
-		(at 154.94 97.79 0)
+		(at 154.94 95.25 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5092,7 +5628,7 @@
 		(dnp no)
 		(uuid "b1000000-007f-0000-0000-000000000000")
 		(property "Reference" "#PWR042"
-			(at 154.94 93.98 0)
+			(at 154.94 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5103,7 +5639,7 @@
 			)
 		)
 		(property "Value" "-12V"
-			(at 154.94 99.568 0)
+			(at 154.432 99.314 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5113,7 +5649,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 154.94 97.79 0)
+			(at 154.94 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5124,7 +5660,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 154.94 97.79 0)
+			(at 154.94 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5135,7 +5671,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 154.94 97.79 0)
+			(at 154.94 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5148,7 +5684,7 @@
 			(uuid "b1000000-0080-0000-0000-000000000000")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "#PWR042")
 					(unit 1)
@@ -5236,7 +5772,7 @@
 			(uuid "b1000000-0088-0000-0000-000000000000")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "#PWR039")
 					(unit 1)
@@ -5339,7 +5875,7 @@
 			(uuid "b1000000-008c-0000-0000-000000000000")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "C3")
 					(unit 1)
@@ -5427,7 +5963,7 @@
 			(uuid "b1000000-00a4-0000-0000-000000000000")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "#PWR038")
 					(unit 1)
@@ -5515,7 +6051,7 @@
 			(uuid "b1000000-00a7-0000-0000-000000000000")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "#PWR043")
 					(unit 1)
@@ -5619,7 +6155,7 @@
 			(uuid "b1000000-00ab-0000-0000-000000000000")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "R1")
 					(unit 1)
@@ -5704,7 +6240,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C156302"
+		(property "LCSC" "C156291"
 			(at 182.88 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -5725,7 +6261,7 @@
 			(uuid "ff346b50-c9df-4313-9190-28f8b0942b6c")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "U1")
 					(unit 1)
@@ -5813,7 +6349,7 @@
 			(uuid "b1000000-00b5-0000-0000-000000000000")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "#PWR044")
 					(unit 1)
@@ -5901,7 +6437,7 @@
 			(uuid "b1000000-00b8-0000-0000-000000000000")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "#FLG04")
 					(unit 1)
@@ -5990,7 +6526,7 @@
 			(uuid "b1000000-00bb-0000-0000-000000000000")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "#FLG02")
 					(unit 1)
@@ -6079,7 +6615,7 @@
 			(uuid "b1000000-00be-0000-0000-000000000000")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "#FLG03")
 					(unit 1)
@@ -6167,7 +6703,7 @@
 			(uuid "569f20ef-ffa4-488a-97e2-e662a8ffd25d")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "#PWR0103")
 					(unit 1)
@@ -6263,7 +6799,7 @@
 			(uuid "ebd444b7-9638-42ff-87ee-ab687af27db3")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "U2")
 					(unit 1)
@@ -6272,6 +6808,312 @@
 			(project "ogham-logic-v2.0"
 				(path "/bb735c4d-1b56-44f5-a74b-5bf561e488aa/a0000000-0001-0000-0000-000000000001"
 					(reference "U2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 233.68 144.78 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "d206e98f-f99c-4ab1-8089-f02a9f8b49cd")
+		(property "Reference" "TP2"
+			(at 231.902 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "-5V"
+			(at 228.092 141.478 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 238.76 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 238.76 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 233.68 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4197c79c-6c59-4ceb-8f71-3cc338f13a2a")
+		)
+		(instances
+			(project "ogham-merged-v1.1"
+				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
+					(reference "TP2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 246.38 144.78 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e62a7972-60ca-42f8-ad75-37af6073d935")
+		(property "Reference" "#PWR0105"
+			(at 246.38 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 246.38 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 246.38 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 246.38 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 246.38 144.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7794c613-3410-47e0-beb1-02595201daf8")
+		)
+		(instances
+			(project "ogham-merged-v1.1"
+				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
+					(reference "#PWR0105")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:-12V")
+		(at 259.08 144.78 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ea4d966d-ce7c-4281-8032-3d15ba9a486f")
+		(property "Reference" "#PWR0106"
+			(at 259.08 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "-12V"
+			(at 258.826 149.352 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 259.08 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 259.08 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 259.08 144.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2930ea63-afd2-4c60-86dc-a3824a506cf9")
+		)
+		(instances
+			(project "ogham-merged-v1.1"
+				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
+					(reference "#PWR0106")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+12V")
+		(at 270.51 144.78 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ea95870b-4951-471f-945d-0bcfdfe37fd4")
+		(property "Reference" "#PWR0107"
+			(at 270.51 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+12V"
+			(at 270.764 149.098 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 270.51 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 270.51 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 270.51 144.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "20f23b3d-d0a4-409e-90e3-6065d5e54fc2")
+		)
+		(instances
+			(project "ogham-merged-v1.1"
+				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
+					(reference "#PWR0107")
 					(unit 1)
 				)
 			)
@@ -6361,7 +7203,7 @@
 			(uuid "29cab53e-37f9-495e-98bd-6d399f4e92c4")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "C1")
 					(unit 1)
@@ -6437,7 +7279,7 @@
 			(uuid "fba54e50-4779-4944-a3c6-91733460b2d5")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/68bf7a3c-1055-42db-8fb2-0aaf9ab6a30b/a0000000-0001-0000-0000-000000000001"
 					(reference "#PWR0104")
 					(unit 1)

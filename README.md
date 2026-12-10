@@ -22,7 +22,7 @@ two at once, and clocks, pitches and modulates them from the rest of your rack.
 | Path | Contents |
 |---|---|
 | [`firmware/`](firmware/) | Firmware source, build and flashing instructions |
-| [`hardware/ogham-merged-v1.0/`](hardware/ogham-merged-v1.0/) | KiCad schematics and PCB — the shipping revision |
+| [`hardware/ogham-merged-v1.1/`](hardware/ogham-merged-v1.1/) | KiCad schematics and PCB — the shipping revision |
 | [`hardware/panel/`](hardware/panel/) | Front panel: artwork, and the panel PCB project |
 | [`hardware/production/`](hardware/production/) | Gerbers, BOM, placement — ready to upload to a fab |
 | [`docs/`](docs/) | Build instructions, and the manual as a PDF |
@@ -47,7 +47,7 @@ cd firmware && make -j8
 own, and without them the build fails part-way with a missing HAL object.
 
 **To have the boards made** — see [`hardware/README.md`](hardware/README.md).
-Upload `hardware/production/ogham-merged-v1.0.zip`, and **read the
+Upload `hardware/production/Ogham_V1.1_PCB_1.1.zip`, and **read the
 hand-populate list first**: several parts are deliberately excluded from
 assembly and a board built from the BOM alone will be missing them.
 

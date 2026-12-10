@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "Keeos Ogham — Audio Output (Daisy Seed)")
-		(date "2026-07-24")
-		(rev "1.0")
+		(date "2026-11-16")
+		(rev "1.1")
 		(company "Keeos")
 	)
 	(lib_symbols
@@ -1139,7 +1139,7 @@
 		)
 		(uuid "3d000001-0001-0001-0001-000000000001")
 	)
-	(text "TL072 non-inverting gain stages (U7A / U7B), powered from +/-12V\nGain = 1 + 10k/2.7k = 4.7x\nNote: U7A uses R_F2+R_G1; U7B uses R_F1+R_G2"
+	(text "U7A/U7B TL072 (+/-12V) non-inverting, gain = 1 + 10k/2.7k = 4.7x\nU7A uses R_F2 + R_G1; U7B uses R_F1 + R_G2"
 		(exclude_from_sim no)
 		(at 130.302 88.9 0)
 		(effects
@@ -1149,17 +1149,6 @@
 			(justify left bottom)
 		)
 		(uuid "3d000002-0001-0001-0001-000000000001")
-	)
-	(text "Output level: full-scale ~19.5Vpp measured (~2x hot).\nCodec is ~4Vpp (not the ~2Vpp assumed); firmware trims to ~10Vpp for now.\nNext rev: halve gain (R_G 2.7k->6.8k or R_F 10k->3.9k) for ~10Vpp."
-		(exclude_from_sim no)
-		(at 130.302 98 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-			)
-			(justify left top)
-		)
-		(uuid "3d0000a0-0001-0001-0001-0000000000a1")
 	)
 	(text "Reconstruction filter: R_FILT 470R + C_FILT 2.2nF\nfc ~154kHz (anti-imaging, ahead of the gain stage)"
 		(exclude_from_sim no)
@@ -1172,7 +1161,18 @@
 		)
 		(uuid "3d000003-0001-0001-0001-000000000001")
 	)
-	(text "R8/R9 (100k) to GND: DC bias reference for the TL072 + inputs.\nREQUIRED - the Seed's codec outputs are AC-coupled with no DC path.\nSets 0V bias, ~0.7Hz HP with the Seed coupling cap."
+	(text "Full scale ~19.5Vpp (codec ~4Vpp x 4.7); firmware trims to ~10Vpp.\nGain kept as is so one firmware runs on every board revision."
+		(exclude_from_sim no)
+		(at 130.302 98 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+			(justify left top)
+		)
+		(uuid "3d0000a0-0001-0001-0001-0000000000a1")
+	)
+	(text "R8/R9 (100k) to GND: DC bias for the TL072 + inputs. REQUIRED -\nthe Seed's codec outputs are AC-coupled with no DC path."
 		(exclude_from_sim no)
 		(at 73.152 191.516 0)
 		(effects
@@ -1912,7 +1912,7 @@
 			(uuid "e6f865e0-acab-409e-9ee7-73a224c65e01")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "#PWR094")
 					(unit 1)
@@ -2013,7 +2013,7 @@
 			(uuid "8cb10e4b-31c0-40f7-820b-b5e180b9a997")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "R_FILT1")
 					(unit 1)
@@ -2120,7 +2120,7 @@
 			(uuid "339ef030-46d7-448a-b77b-b9079d8e0d03")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "R_FILT2")
 					(unit 1)
@@ -2229,7 +2229,7 @@
 			(uuid "0625f31c-c41d-4736-a456-70b890a75aaa")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "R_F2")
 					(unit 1)
@@ -2338,7 +2338,7 @@
 			(uuid "a72bdfab-44f6-4ebf-a952-afd9bb0fdab6")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "R_F1")
 					(unit 1)
@@ -2447,7 +2447,7 @@
 			(uuid "33b4bb31-cd40-4783-8597-4b5c13adae83")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "R_G1")
 					(unit 1)
@@ -2556,7 +2556,7 @@
 			(uuid "1e37163c-4f0f-478b-a37a-4e7fe8f06fa8")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "R_G2")
 					(unit 1)
@@ -2663,7 +2663,7 @@
 			(uuid "04868c7e-af07-4dce-8af3-b8e25db41acd")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "R_OUT1")
 					(unit 1)
@@ -2770,7 +2770,7 @@
 			(uuid "23b18540-5729-458b-85b0-7fdac3923d18")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "R_OUT2")
 					(unit 1)
@@ -2879,7 +2879,7 @@
 			(uuid "226ea6d2-0951-428c-9c0e-1296d8ceb868")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "C_FILT1")
 					(unit 1)
@@ -2988,7 +2988,7 @@
 			(uuid "3e53c625-e356-408d-8250-5c24f00ceeff")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "C_FILT2")
 					(unit 1)
@@ -3097,7 +3097,7 @@
 			(uuid "d5f1c99d-d412-4c8b-8ff9-2f8dcc9e9fa6")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "C_TL1")
 					(unit 1)
@@ -3206,7 +3206,7 @@
 			(uuid "87985158-e5ca-4461-892b-4d2a754cca49")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "C_TL2")
 					(unit 1)
@@ -3300,7 +3300,7 @@
 			(uuid "3f733936-2203-4432-8534-e2427c743ed2")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "#PWR096")
 					(unit 1)
@@ -3394,7 +3394,7 @@
 			(uuid "2b4b7e0d-5c45-47d5-80ec-9874e8cbf6cf")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "#PWR097")
 					(unit 1)
@@ -3488,7 +3488,7 @@
 			(uuid "81057904-98a0-4aee-bd89-0a3d4bbecd0d")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "#PWR089")
 					(unit 1)
@@ -3582,7 +3582,7 @@
 			(uuid "849b3bea-5f06-4aad-839b-260afbe3dc02")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "#PWR090")
 					(unit 1)
@@ -3676,7 +3676,7 @@
 			(uuid "235b2707-8266-4a9a-97eb-009226703630")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "#PWR091")
 					(unit 1)
@@ -3770,7 +3770,7 @@
 			(uuid "6555c22c-b120-4634-9546-19df7e70715f")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "#PWR092")
 					(unit 1)
@@ -3864,7 +3864,7 @@
 			(uuid "3a7bc4da-be63-49e7-90e8-a327a91a4728")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "#PWR095")
 					(unit 1)
@@ -3958,7 +3958,7 @@
 			(uuid "5e42ec44-e6eb-4555-a896-6dd314f6dc2c")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "#PWR0101")
 					(unit 1)
@@ -4067,7 +4067,7 @@
 			(uuid "bef6c920-b3eb-4440-b8f8-9f61b9b31d00")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "U7")
 					(unit 1)
@@ -4155,7 +4155,7 @@
 			(uuid "9aef0441-01a0-4ae8-b2c0-4ee783f11b15")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "#PWR093")
 					(unit 1)
@@ -4243,7 +4243,7 @@
 			(uuid "191af082-8701-494f-8e49-b0e8775ce77b")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "#PWR0102")
 					(unit 1)
@@ -4354,7 +4354,7 @@
 			(uuid "bef6c920-b3eb-4440-b8f8-9f61b9b31d01")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "U7")
 					(unit 3)
@@ -4455,7 +4455,7 @@
 			(uuid "29cbde0d-cecd-4901-9717-e259eaa98ccf")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "R9")
 					(unit 1)
@@ -4544,7 +4544,7 @@
 			(uuid "3b4ab316-9b08-46ee-b1ea-aaaa0f886024")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "R8")
 					(unit 1)
@@ -4653,7 +4653,7 @@
 			(uuid "bef6c920-b3eb-4440-b8f8-9f61b9b31d02")
 		)
 		(instances
-			(project "ogham-merged-v1.0"
+			(project "ogham-merged-v1.1"
 				(path "/210f2817-607c-4ec5-bcbe-e08670a34076/c962fafb-b485-4ead-aae7-c2a89eb79a18/4baddd95-ff70-43a0-944f-6d29e4121383"
 					(reference "U7")
 					(unit 2)

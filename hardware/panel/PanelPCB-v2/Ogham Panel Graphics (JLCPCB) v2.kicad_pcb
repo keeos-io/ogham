@@ -143,10 +143,10 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(embedded_fonts no)
 	)
-	(footprint "MyParts:Eurorack_MountingSlot_3.2x6.5mm"
+	(footprint "Eurorack_MountingHole_3.2mm_NPTH"
 		(layer "F.Cu")
 		(uuid "0d96d137-5934-4f0f-b12d-9055e2cfa93f")
-		(at 113.257 175.331)
+		(at 113.287 175.331)
 		(property "Reference" "REF**"
 			(at 0 -2.86 0)
 			(unlocked yes)
@@ -200,20 +200,20 @@
 		)
 		(attr smd exclude_from_pos_files)
 		(duplicate_pad_numbers_are_jumpers no)
-		(pad "" np_thru_hole oval
+		(pad "" np_thru_hole circle
 			(at 0 0)
-			(size 4.5 3.5)
-			(drill oval 4.5 3.5)
+			(size 3.2 3.2)
+			(drill 3.2)
 			(layers "*.Cu" "*.Mask")
 			(solder_mask_margin 0)
 			(uuid "5a066c8a-3949-4e47-bc10-05c75e969044")
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MyParts:Eurorack_MountingSlot_3.2x6.5mm"
+	(footprint "Eurorack_MountingHole_3.2mm_NPTH"
 		(layer "F.Cu")
 		(uuid "189cbbdd-97f8-478e-a6db-a39d73aaa784")
-		(at 113.257 52.831)
+		(at 113.287 52.831)
 		(property "Reference" "REF**"
 			(at 0 -2.86 0)
 			(unlocked yes)
@@ -267,20 +267,20 @@
 		)
 		(attr smd exclude_from_pos_files)
 		(duplicate_pad_numbers_are_jumpers no)
-		(pad "" np_thru_hole oval
+		(pad "" np_thru_hole circle
 			(at 0 0)
-			(size 4.5 3.5)
-			(drill oval 4.5 3.5)
+			(size 3.2 3.2)
+			(drill 3.2)
 			(layers "*.Cu" "*.Mask")
 			(solder_mask_margin 0)
 			(uuid "42a24b28-0558-464a-9475-64fa05b686e1")
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MyParts:Eurorack_MountingSlot_3.2x6.5mm"
+	(footprint "Eurorack_MountingHole_3.2mm_NPTH"
 		(layer "F.Cu")
 		(uuid "18f38570-7791-423d-8008-ec889906ca9b")
-		(at 77.697 175.331)
+		(at 77.727 175.331)
 		(property "Reference" "REF**"
 			(at 0 -2.86 0)
 			(unlocked yes)
@@ -334,20 +334,20 @@
 		)
 		(attr smd exclude_from_pos_files)
 		(duplicate_pad_numbers_are_jumpers no)
-		(pad "" np_thru_hole oval
+		(pad "" np_thru_hole circle
 			(at 0 0)
-			(size 4.5 3.5)
-			(drill oval 4.5 3.5)
+			(size 3.2 3.2)
+			(drill 3.2)
 			(layers "*.Cu" "*.Mask")
 			(solder_mask_margin 0)
 			(uuid "a2af135d-7bad-439c-9aa5-4bb341d9eb70")
 		)
 		(embedded_fonts no)
 	)
-	(footprint "MyParts:Eurorack_MountingSlot_3.2x6.5mm"
+	(footprint "Eurorack_MountingHole_3.2mm_NPTH"
 		(layer "F.Cu")
 		(uuid "284b686c-b92c-40a4-9da0-815089721e9c")
-		(at 77.697 52.831)
+		(at 77.727 52.831)
 		(property "Reference" "REF**"
 			(at 0 -2.86 0)
 			(unlocked yes)
@@ -401,10 +401,10 @@
 		)
 		(attr smd exclude_from_pos_files)
 		(duplicate_pad_numbers_are_jumpers no)
-		(pad "" np_thru_hole oval
+		(pad "" np_thru_hole circle
 			(at 0 0)
-			(size 4.5 3.5)
-			(drill oval 4.5 3.5)
+			(size 3.2 3.2)
+			(drill 3.2)
 			(layers "*.Cu" "*.Mask")
 			(solder_mask_margin 0)
 			(uuid "8791c895-f77a-4ac8-ad0c-ab739ac81f77")

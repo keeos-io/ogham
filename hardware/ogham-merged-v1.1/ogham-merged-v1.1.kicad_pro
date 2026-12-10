@@ -64,7 +64,7 @@
           "min_island_area": 10.0,
           "min_thickness": 0.25,
           "pad_connection": 1,
-          "remove_islands": 1,
+          "remove_islands": 0,
           "thermal_relief_gap": 0.5,
           "thermal_relief_spoke_width": 0.5
         }
@@ -76,12 +76,7 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [
-        [
-          "lib_footprint_mismatch|84780000|100072500|48a1cdd2-35fa-4d7e-9a03-348ceed00617|00000000-0000-0000-0000-000000000000",
-          ""
-        ]
-      ],
+      "drc_exclusions": [],
       "meta": {
         "version": 2
       },
@@ -259,7 +254,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "1.0"
+      "sch_revision": "1.1"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -507,7 +502,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "ogham-merged-v1.0.kicad_pro",
+    "filename": "ogham-merged-v1.1.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -662,8 +657,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "ogham-merged-v1.0.kicad_sch",
-        "name": "ogham-merged-v1.0",
+        "filename": "ogham-merged-v1.1.kicad_sch",
+        "name": "ogham-merged-v1.1",
         "uuid": "210f2817-607c-4ec5-bcbe-e08670a34076"
       }
     ],
@@ -673,7 +668,7 @@
   "sheets": [
     [
       "210f2817-607c-4ec5-bcbe-e08670a34076",
-      "ogham-merged-v1.0"
+      "ogham-merged-v1.1"
     ],
     [
       "c962fafb-b485-4ead-aae7-c2a89eb79a18",
